@@ -1,0 +1,40 @@
+From e49a8a80265ab2150c96b636450f5825bcd69d4a Mon Sep 17 00:00:00 2001
+From: NeilBrown <neilb@suse.de>
+Date: Mon, 5 Aug 2013 15:40:16 +1000
+Subject: [PATCH] mdmon: don't use 'ghost' values from an inactive array.
+
+It is possible for mdmon to see (in /proc/mdstat) and array
+in 'inactive' state, "mdadm -S" has written "inactive" to
+"array_state".
+
+In this state values such as "raid_disk" are not meaningful
+and so should be ignored by manage_member().
+
+Reported-by: "Dorau, Lukasz" <lukasz.dorau@intel.com>
+Signed-off-by: NeilBrown <neilb@suse.de>
+---
+ managemon.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/managemon.c b/managemon.c
+index c245655..f40bbdb 100644
+--- a/managemon.c
++++ b/managemon.c
+@@ -450,9 +450,11 @@ static void manage_member(struct mdstat_ent *mdstat,
+ 		/* Raced with something */
+ 		return;
+ 
+-	// FIXME
+-	a->info.array.raid_disks = mdstat->raid_disks;
+-	// MORE
++	if (mdstat->active) {
++		// FIXME
++		a->info.array.raid_disks = mdstat->raid_disks;
++		// MORE
++	}
+ 
+ 	if (sysfs_get_ll(&a->info, NULL, "component_size", &component_size) >= 0)
+ 		a->info.component_size = component_size << 1;
+-- 
+1.8.5.3
+

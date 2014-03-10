@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     3.2.6
-Release:     22%{?dist}
+Release:     31%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -17,10 +17,23 @@ Patch3:	     mdadm-3.2.6-query-udev-dir-via-pkg-config.patch
 Patch4:	     mdadm-3.2.6-Add-updating-component_size-to-manager-thread-of-mdm.patch
 Patch5:      mdadm-3.2.6-imsm-monitor-do-not-finish-migration-if-there-are-no.patch
 Patch6:      mdadm-3.2.6-Manage_runstop-call-flush_mdmon-if-O_EXCL-fails-on-s.patch
-Patch93:     mdadm-3.2.6-Remove-offroot-argument-and-default-to-always-settin.patch
-Patch94:     mdadm-3.2.6-Add-support-for-launching-mdmon-via-systemctl-instea.patch
-Patch95:     mdadm-3.2.6-In-case-launching-mdmon-fails-print-an-error-message.patch
-Patch96:     mdadm-3.2.6-mdmon-add-foreground-option.patch
+Patch7:      mdadm-3.2.6-Monitor-Don-t-write-metadata-in-inactive-array-state.patch
+Patch8:      mdadm-3.2.6-policy-NULL-path-isn-t-really-acceptable-use-the-dev.patch
+Patch9:      mdadm-3.2.6-IMSM-don-t-crash-when-creating-an-array-with-missing.patch
+Patch10:     mdadm-3.2.6-Fix-is_resync_complete-for-RAID10.patch
+Patch11:     mdadm-3.2.6-mdmon-clear-safe_mode_delay-on-shutdown.patch
+Patch12:     mdadm-3.2.6-mdmon-always-get-layout-from-sysfs.patch
+Patch13:     mdadm-3.2.6-mdmon-don-t-use-ghost-values-from-an-inactive-array.patch
+Patch14:     mdadm-3.2.6-imsm-support-for-second-AHCI-controller-in-EFI-mode.patch
+Patch15:     mdadm-3.2.6-imsm-improved-platform-capabilities-checking.patch
+Patch80:     mdadm-3.2.6-Remove-offroot-argument-and-default-to-always-settin.patch
+Patch81:     mdadm-3.2.6-Add-support-for-launching-mdmon-via-systemctl-instea.patch
+Patch82:     mdadm-3.2.6-In-case-launching-mdmon-fails-print-an-error-message.patch
+Patch83:     mdadm-3.2.6-mdmon-add-foreground-option.patch
+Patch84:     mdadm-3.2.6-Don-t-lie-to-systemd-about-mdadm-s-status.patch
+Patch85:     mdadm-3.2.6-mdmon-don-t-lie-to-systemd.patch
+Patch86:     mdadm-3.2.6-Grow-exit-background-thread-cleanly-on-SIGTERM.patch
+Patch87:     mdadm-3.2.6-in_initrd-fix-gcc-compiler-error.patch
 # Fedora customization patches
 Patch97:     mdadm-3.2.6-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
@@ -54,12 +67,26 @@ file can be used to help with some common tasks.
 %patch4 -p1 -b .component
 %patch5 -p1 -b .migration
 %patch6 -p1 -b .runstop
+%patch7 -p1 -b .metastate
+%patch8 -p1 -b .nullpath
+%patch9 -p1 -b .imsmmissing
+%patch10 -p1 -b .complete
+%patch11 -p1 -b .safe_mode
+%patch12 -p1 -b .layout
+%patch13 -p1 -b .ghost
+%patch14 -p1 -b .efimode
+%patch15 -p1 -b .platcheck
 
 # Use systemctl to launch mdmon on F18 and higher
-%patch93 -p1 -b .nooffroot
-%patch94 -p1 -b .sysctl
-%patch95 -p1 -b .mdmonfail
-%patch96 -p1 -b .foreground
+%patch80 -p1 -b .nooffroot
+%patch81 -p1 -b .sysctl
+%patch82 -p1 -b .mdmonfail
+%patch83 -p1 -b .foreground
+
+%patch84 -p1 -b .lies
+%patch85 -p1 -b .initram
+%patch86 -p1 -b .sigterm
+%patch87 -p1 -b .sign
 
 # Fedora customization patches
 %patch97 -p1 -b .udev
@@ -124,6 +151,44 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Mon Mar 10 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31
+- Fix problem of IMSM platform capabilities not being detected in UEFI
+  mode when only the second SATA controller is enabled.
+- Resolves bz1074161
+
+* Mon Mar 3 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-30
+- Fix problem where Resync and recovery of RAID10 stopped at more than
+  50% does not continue after reassemblation
+- Resolves bz1068154
+
+* Wed Jan 29 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-29
+- Fix problem with mdadm crashing, if trying to create an IMSM array, with
+  missing devices.
+- Resolves bz1056466
+
+* Wed Jan 29 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-28
+- Fix problem with policy with path=* not working if there is no
+  /dev/disk/by-path/ directory, as is the case with (S)ATA only systems
+- Resovles bz1045510
+
+* Wed Jan 29 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-27
+- Fix problem with failed disk staying available in IMSM volume/container
+- Resolves bz1052904
+
+* Wed Jan 29 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-26
+- Fix problem with reshape not proceeding after reboot on RAID 0 and RAID 5
+- Resolves bz1046064
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.2.6-25
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.2.6-24
+- Mass rebuild 2013-12-27
+
+* Thu Nov 21 2013 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-23
+- Fix problem with rebuild not restarting on stopped RAID1/10 IMSM arrays
+- Resolves bz1032911
+
 * Thu Oct 10 2013 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-22
 - Check for DM_UDEV_DISABLE_OTHER_RULES_FLAG instead of
   DM_UDEV_DISABLE_DISK_RULES_FLAG in 65-md-incremental.rules 

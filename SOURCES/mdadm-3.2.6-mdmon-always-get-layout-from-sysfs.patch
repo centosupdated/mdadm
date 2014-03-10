@@ -1,0 +1,26 @@
+From 0c5d6054e499369cb6be74d9867743b2af8e4c05 Mon Sep 17 00:00:00 2001
+From: "mwilck@arcor.de" <mwilck@arcor.de>
+Date: Fri, 2 Aug 2013 00:35:14 +0200
+Subject: [PATCH] mdmon: always get layout from sysfs
+
+commit 71d68ff62 uses the array layout. It needs to be initialized.
+
+Signed-off-by: Martin Wilck <mwilck@arcor.de>
+Signed-off-by: NeilBrown <neilb@suse.de>
+---
+ managemon.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/managemon.c b/managemon.c
+index 6cd93e5..21bf2bd 100644
+--- a/managemon.c
++++ b/managemon.c
+@@ -652,7 +652,7 @@ static void manage_new(struct mdstat_ent *mdstat,
+ 	mdi = sysfs_read(-1, mdstat->devnum,
+ 			 GET_LEVEL|GET_CHUNK|GET_DISKS|GET_COMPONENT|
+ 			 GET_DEGRADED|GET_SAFEMODE|
+-			 GET_DEVS|GET_OFFSET|GET_SIZE|GET_STATE);
++			 GET_DEVS|GET_OFFSET|GET_SIZE|GET_STATE|GET_LAYOUT);
+ 
+ 	new = malloc(sizeof(*new));
+ 
