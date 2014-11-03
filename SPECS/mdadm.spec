@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     3.2.6
-Release:     31%{?dist}
+Release:     31%{?dist}.2
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -34,6 +34,9 @@ Patch84:     mdadm-3.2.6-Don-t-lie-to-systemd-about-mdadm-s-status.patch
 Patch85:     mdadm-3.2.6-mdmon-don-t-lie-to-systemd.patch
 Patch86:     mdadm-3.2.6-Grow-exit-background-thread-cleanly-on-SIGTERM.patch
 Patch87:     mdadm-3.2.6-in_initrd-fix-gcc-compiler-error.patch
+Patch88:     mdadm-3.2.6-mdmon-.service-Change-type-of-process-start-up-to-fo.patch
+Patch89:     mdadm-3.2.6-mdmon-honour-offroot-again.patch
+Patch90:     mdadm-3.2.6-systemd-various-fixes-for-boot-with-container-arrays.patch
 # Fedora customization patches
 Patch97:     mdadm-3.2.6-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
@@ -46,6 +49,7 @@ BuildRoot:   %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Obsoletes:   mdctl,raidtools
 Obsoletes:   mdadm-sysvinit
 Conflicts:   dracut < 024-25
+Conflicts:   selinux-policy < 3.12.1-153
 Requires(post): systemd-units chkconfig coreutils
 BuildRequires: systemd-units binutils-devel
 Requires(preun): systemd-units
@@ -87,6 +91,10 @@ file can be used to help with some common tasks.
 %patch85 -p1 -b .initram
 %patch86 -p1 -b .sigterm
 %patch87 -p1 -b .sign
+%patch88 -p1 -b .mdmonlaunch
+%patch89 -p1 -b .offroot2
+%patch90 -p1 -b .sysd
+
 
 # Fedora customization patches
 %patch97 -p1 -b .udev
@@ -151,6 +159,17 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Fri Aug 22 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31.2
+- Fix problem with spare disk not being added correctly to IMSM array
+  because mdmon is unable to write metadata to it.
+- Resolves bz1132829
+
+* Mon Jul 28 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31.1
+- Fix issue with mdmon not being launched correctly after reboot
+  during container reshape second of a second RAID5 array, resulting in
+  it being read-only and cannot be mounted.
+- Resolves bz1123031
+
 * Mon Mar 10 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31
 - Fix problem of IMSM platform capabilities not being detected in UEFI
   mode when only the second SATA controller is enabled.

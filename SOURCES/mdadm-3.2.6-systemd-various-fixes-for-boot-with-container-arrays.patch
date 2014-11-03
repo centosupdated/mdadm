@@ -1,0 +1,84 @@
+From 8d1d32bb33da1bd08a398d26f364b84e69ac7b41 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neilb@suse.de>
+Date: Tue, 8 Apr 2014 17:22:18 +1000
+Subject: [PATCH] systemd: various fixes for boot with container-arrays.
+
+1/ Add systemd shutdown script to ensure DDF and IMSM are
+   clean before we actually shutdown
+
+2/ Get udev to tell systemd to run the mdmon@mdXXX.service
+   units when a member array appears.
+
+   If we boot off a member array (with dracut at least),
+   the mdmon started in the initramfs will lose track of
+   /sys etc, so we need to restart it.
+   systemd will try to forget about it too (but not actually
+   kill it because we said not to do this).
+   Having udev tell it to start it will allow a new mdmon to
+   run which can see /sys, and systemd will know about it.
+
+3/ Always use --offroot and --takeover when starting mdmon with
+   systemd
+   --offroot is needed else shutdown will hang.
+   --takeover is needed incase an mdmon was started earlier
+   (e.g. in initramfs).
+   Neither hurt if they aren't actually needed.
+
+Signed-off-by: NeilBrown <neilb@suse.de>
+---
+ Makefile                  |  1 +
+ systemd/mdadm.shutdown    |  4 ++++
+ systemd/mdmon@.service    | 12 ++++++++++--
+ udev-md-raid-arrays.rules |  4 ++++
+ 4 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 systemd/mdadm.shutdown
+
+diff --git a/systemd/mdadm.shutdown b/systemd/mdadm.shutdown
+new file mode 100644
+index 0000000..1bbbb6f
+--- /dev/null
++++ b/systemd/mdadm.shutdown
+@@ -0,0 +1,4 @@
++#!/bin/sh
++# We need to ensure all md arrays with external metadata
++# (e.g. IMSM, DDF) are clean before completing the shutdown.
++/sbin/mdadm --wait-clean --scan
+diff --git a/systemd/mdmon@.service b/systemd/mdmon@.service
+index 304b26e..af0a2a3 100644
+--- a/systemd/mdmon@.service
++++ b/systemd/mdmon@.service
+@@ -12,9 +12,17 @@ Before=initrd-switch-root.target
+ 
+ [Service]
+ Environment=IMSM_NO_PLATFORM=1
+-ExecStart=/sbin/mdmon %I
++# The mdmon starting in the initramfs (with dracut at least)
++# cannot see sysfs after root is mounted, so we will have to
++# 'takeover'.  As the '--offroot --takeover' don't hurt when
++# not necessary, are are useful with root-on-md in dracut,
++# have them always present.
++ExecStart=/sbin/mdmon --offroot --takeover %I
+ Type=forking
+-PIDFile=/run/mdadm/%I.pid
++# Don't set the PIDFile.  It isn't necessary (systemd can work
++# it out) and systemd will remove it when transitioning from
++# initramfs to rootfs.
++#PIDFile=/run/mdadm/%I.pid
+ StandardInput=null
+ StandardOutput=null
+ StandardError=null
+diff --git a/udev-md-raid-arrays.rules b/udev-md-raid-arrays.rules
+index 4abbe35..92aec36 100644
+--- mdadm-3.2.6/udev-md-raid.rules.sysd	2014-06-18 12:10:38.363633555 +0200
++++ mdadm-3.2.6/udev-md-raid.rules	2014-06-18 12:13:17.927934585 +0200
+@@ -46,4 +46,10 @@
+ ENV{ID_FS_USAGE}=="filesystem|other|crypto", ENV{ID_FS_UUID_ENC}=="?*", SYMLINK+="disk/by-uuid/$env{ID_FS_UUID_ENC}"
+ ENV{ID_FS_USAGE}=="filesystem|other", ENV{ID_FS_LABEL_ENC}=="?*", SYMLINK+="disk/by-label/$env{ID_FS_LABEL_ENC}"
+ 
++ENV{MD_LEVEL}=="raid[1-9]*", ENV{SYSTEMD_WANTS}+="mdmonitor.service"
++
++# Tell systemd to run mdmon for our container, if we need it.
++ENV{MD_LEVEL}=="raid[1-9]*", ENV{MD_CONTAINER}=="?*", PROGRAM="/usr/bin/readlink $env{MD_CONTAINER}", ENV{MD_MON_THIS}="%c"
++ENV{MD_MON_THIS}=="?*", PROGRAM="/usr/bin/basename $env{MD_MON_THIS}", ENV{SYSTEMD_WANTS}+="mdmon@%c.service"
++
+ LABEL="md_end"
