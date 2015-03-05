@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
-Version:     3.2.6
-Release:     31%{?dist}.2
+Version:     3.3.2
+Release:     2%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,37 +11,10 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
-Patch1:	     mdadm-3.2.6-Create.c-check-if-freesize-is-equal-0.patch
-Patch2:	     mdadm-3.2.6-imsm-Forbid-spanning-between-multiple-controllers.patch
-Patch3:	     mdadm-3.2.6-query-udev-dir-via-pkg-config.patch
-Patch4:	     mdadm-3.2.6-Add-updating-component_size-to-manager-thread-of-mdm.patch
-Patch5:      mdadm-3.2.6-imsm-monitor-do-not-finish-migration-if-there-are-no.patch
-Patch6:      mdadm-3.2.6-Manage_runstop-call-flush_mdmon-if-O_EXCL-fails-on-s.patch
-Patch7:      mdadm-3.2.6-Monitor-Don-t-write-metadata-in-inactive-array-state.patch
-Patch8:      mdadm-3.2.6-policy-NULL-path-isn-t-really-acceptable-use-the-dev.patch
-Patch9:      mdadm-3.2.6-IMSM-don-t-crash-when-creating-an-array-with-missing.patch
-Patch10:     mdadm-3.2.6-Fix-is_resync_complete-for-RAID10.patch
-Patch11:     mdadm-3.2.6-mdmon-clear-safe_mode_delay-on-shutdown.patch
-Patch12:     mdadm-3.2.6-mdmon-always-get-layout-from-sysfs.patch
-Patch13:     mdadm-3.2.6-mdmon-don-t-use-ghost-values-from-an-inactive-array.patch
-Patch14:     mdadm-3.2.6-imsm-support-for-second-AHCI-controller-in-EFI-mode.patch
-Patch15:     mdadm-3.2.6-imsm-improved-platform-capabilities-checking.patch
-Patch80:     mdadm-3.2.6-Remove-offroot-argument-and-default-to-always-settin.patch
-Patch81:     mdadm-3.2.6-Add-support-for-launching-mdmon-via-systemctl-instea.patch
-Patch82:     mdadm-3.2.6-In-case-launching-mdmon-fails-print-an-error-message.patch
-Patch83:     mdadm-3.2.6-mdmon-add-foreground-option.patch
-Patch84:     mdadm-3.2.6-Don-t-lie-to-systemd-about-mdadm-s-status.patch
-Patch85:     mdadm-3.2.6-mdmon-don-t-lie-to-systemd.patch
-Patch86:     mdadm-3.2.6-Grow-exit-background-thread-cleanly-on-SIGTERM.patch
-Patch87:     mdadm-3.2.6-in_initrd-fix-gcc-compiler-error.patch
-Patch88:     mdadm-3.2.6-mdmon-.service-Change-type-of-process-start-up-to-fo.patch
-Patch89:     mdadm-3.2.6-mdmon-honour-offroot-again.patch
-Patch90:     mdadm-3.2.6-systemd-various-fixes-for-boot-with-container-arrays.patch
-# Fedora customization patches
-Patch97:     mdadm-3.2.6-udev.patch
+# RHEL customization patches
+Patch96:     mdadm-3.3.2-skip-rules.patch
+Patch97:     mdadm-3.3-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
-# Fedora 17 - only
-Patch99:     mdadm-3.2.4-map-dir.patch
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
 Group:       System Environment/Base
@@ -49,7 +22,6 @@ BuildRoot:   %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Obsoletes:   mdctl,raidtools
 Obsoletes:   mdadm-sysvinit
 Conflicts:   dracut < 024-25
-Conflicts:   selinux-policy < 3.12.1-153
 Requires(post): systemd-units chkconfig coreutils
 BuildRequires: systemd-units binutils-devel
 Requires(preun): systemd-units
@@ -65,38 +37,9 @@ file can be used to help with some common tasks.
 
 %prep
 %setup -q
-%patch1 -p1 -b .raidsize
-%patch2 -p1 -b .multictrl
-%patch3 -p1 -b .udevquery
-%patch4 -p1 -b .component
-%patch5 -p1 -b .migration
-%patch6 -p1 -b .runstop
-%patch7 -p1 -b .metastate
-%patch8 -p1 -b .nullpath
-%patch9 -p1 -b .imsmmissing
-%patch10 -p1 -b .complete
-%patch11 -p1 -b .safe_mode
-%patch12 -p1 -b .layout
-%patch13 -p1 -b .ghost
-%patch14 -p1 -b .efimode
-%patch15 -p1 -b .platcheck
 
-# Use systemctl to launch mdmon on F18 and higher
-%patch80 -p1 -b .nooffroot
-%patch81 -p1 -b .sysctl
-%patch82 -p1 -b .mdmonfail
-%patch83 -p1 -b .foreground
-
-%patch84 -p1 -b .lies
-%patch85 -p1 -b .initram
-%patch86 -p1 -b .sigterm
-%patch87 -p1 -b .sign
-%patch88 -p1 -b .mdmonlaunch
-%patch89 -p1 -b .offroot2
-%patch90 -p1 -b .sysd
-
-
-# Fedora customization patches
+# RHEL customization patches
+%patch96 -p1 -b .rules
 %patch97 -p1 -b .udev
 %patch98 -p1 -b .static
 
@@ -152,6 +95,7 @@ rm -rf %{buildroot}
 %{_sbindir}/*
 %{_unitdir}/*
 %{_mandir}/man*/md*
+/usr/lib/systemd/system-shutdown/*
 %config(noreplace) %{_sysconfdir}/cron.d/*
 %config(noreplace) %{_sysconfdir}/sysconfig/*
 %dir %{_localstatedir}/run/%{name}/
@@ -159,16 +103,24 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
-* Fri Aug 22 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31.2
+* Mon Jan 19 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-2
+- Do not install 64-md-raid-assembly.rules
+- Resolves rhbz#1181620
+
+* Wed Aug 27 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-1
+- Update to upstream mdadm-3.3.2
+- Resolves rhbz#1085533
+
+* Fri Jul 25 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-33
 - Fix problem with spare disk not being added correctly to IMSM array
   because mdmon is unable to write metadata to it.
-- Resolves bz1132829
+- Resolves bz1072979
 
-* Mon Jul 28 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31.1
+* Thu Jul 24 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-32
 - Fix issue with mdmon not being launched correctly after reboot
   during container reshape second of a second RAID5 array, resulting in
   it being read-only and cannot be mounted.
-- Resolves bz1123031
+- Resolves bz1074970
 
 * Mon Mar 10 2014 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.2.6-31
 - Fix problem of IMSM platform capabilities not being detected in UEFI
