@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     3.3.2
-Release:     2%{?dist}.1
+Release:     7%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -12,6 +12,13 @@ Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
 Patch1:      mdadm-3.3.2-IMSM-Clear-migration-record-on-disks-more-often.patch
+Patch2:      mdadm-3.3.2-fix-resize-of-array-component-size-to-32bits.patch
+Patch3:      mdadm-3.3.2-imsm-support-for-OROMs-shared-by-multiple-HBAs.patch
+Patch4:      mdadm-3.3.2-imsm-support-for-second-and-combined-AHCI-controller.patch
+Patch5:      mdadm-3.3.2-imsm-add-support-for-NVMe-devices.patch
+Patch6:      mdadm-3.3.2-imsm-detail-platform-improvements.patch
+Patch7:      mdadm-3.3.2-imsm-use-efivarfs-interface-for-reading-UEFI-variabl.patch
+Patch8:      mdadm-3.3.2-fix-problem-with-grow-continue.patch
 # RHEL customization patches
 Patch96:     mdadm-3.3.2-skip-rules.patch
 Patch97:     mdadm-3.3-udev.patch
@@ -40,6 +47,13 @@ file can be used to help with some common tasks.
 %setup -q
 
 %patch1 -p1 -b .migration
+%patch2 -p1 -b .resize
+%patch3 -p1 -b .multihba
+%patch4 -p1 -b .secondahci
+%patch5 -p1 -b .nvme
+%patch6 -p1 -b .detail
+%patch7 -p1 -b .efivars
+%patch8 -p1 -b .grow
 
 # RHEL customization patches
 %patch96 -p1 -b .rules
@@ -106,11 +120,26 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
-* Tue Mar 24 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-2.1
-- Z-Stream fix
+* Thu Sep 17 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-7
+- Fix race condition when assembling IMSM volumes with mdadm -As
+- Resolves bz1263205
+
+* Thu Sep 17 2015 Xiao Ni <xni@redhat.com> - 3.3.2-6
+- Fix issue reshape is stuck
+- Resolves rhbz#1246035
+
+* Tue Aug 25 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-5
+- Add support for IMSM over NVME storage
+- Resolves rhbz#1173504
+
+* Thu Jul 2 2015 Xiao Ni <xni@redhat.com> - 3.3.2-4
+- Fix issue mdadm --grow --size does not work for >2TB
+- Resolves rhbz#1236538
+
+* Tue Mar 24 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-3
 - Fix issue where migration record was not always cleared after successful
   reshape.
-- Resolves rhbz#1205325
+- Resolves rhbz#1183724
 
 * Mon Jan 19 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-2
 - Do not install 64-md-raid-assembly.rules
