@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     3.3.2
-Release:     7%{?dist}
+Release:     7%{?dist}.1
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -19,6 +19,12 @@ Patch5:      mdadm-3.3.2-imsm-add-support-for-NVMe-devices.patch
 Patch6:      mdadm-3.3.2-imsm-detail-platform-improvements.patch
 Patch7:      mdadm-3.3.2-imsm-use-efivarfs-interface-for-reading-UEFI-variabl.patch
 Patch8:      mdadm-3.3.2-fix-problem-with-grow-continue.patch
+Patch9:      mdadm-3.3.2-imsm-don-t-call-abort_reshape-in-imsm_manage_reshape.patch
+Patch10:     mdadm-3.3.2-Grow-close-file-descriptor-earlier-to-avoid-still-in.patch
+Patch11:     mdadm-3.3.2-imsm-abort-reshape-if-sync_action-is-not-reshape.patch
+Patch12:     mdadm-3.3.2-imsm-use-timeout-when-waiting-for-reshape-progress.patch
+Patch13:     mdadm-3.3.2-imsm-don-t-update-migration-record-when-reshape-is-i.patch
+Patch14:     mdadm-3.3.2-super-intel-ensure-suspended-region-is-removed-when-.patch
 # RHEL customization patches
 Patch96:     mdadm-3.3.2-skip-rules.patch
 Patch97:     mdadm-3.3-udev.patch
@@ -54,6 +60,12 @@ file can be used to help with some common tasks.
 %patch6 -p1 -b .detail
 %patch7 -p1 -b .efivars
 %patch8 -p1 -b .grow
+%patch9 -p1 -b .noabort
+%patch10 -p1 -b .close
+%patch11 -p1 -b .abort
+%patch12 -p1 -b .timeout
+%patch13 -p1 -b .update
+%patch14 -p1 -b .ensure
 
 # RHEL customization patches
 %patch96 -p1 -b .rules
@@ -120,6 +132,10 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Mon Jun 20 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-7.el7_2.1
+- Fix problem not being possible to stop IMSM RAID during reshape
+- Resolves bz1322282
+
 * Thu Sep 17 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-7
 - Fix race condition when assembling IMSM volumes with mdadm -As
 - Resolves bz1263205
