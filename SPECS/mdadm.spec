@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
-Version:     3.3.2
-Release:     7%{?dist}.1
+Version:     3.4
+Release:     14%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,24 +11,24 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
-Patch1:      mdadm-3.3.2-IMSM-Clear-migration-record-on-disks-more-often.patch
-Patch2:      mdadm-3.3.2-fix-resize-of-array-component-size-to-32bits.patch
-Patch3:      mdadm-3.3.2-imsm-support-for-OROMs-shared-by-multiple-HBAs.patch
-Patch4:      mdadm-3.3.2-imsm-support-for-second-and-combined-AHCI-controller.patch
-Patch5:      mdadm-3.3.2-imsm-add-support-for-NVMe-devices.patch
-Patch6:      mdadm-3.3.2-imsm-detail-platform-improvements.patch
-Patch7:      mdadm-3.3.2-imsm-use-efivarfs-interface-for-reading-UEFI-variabl.patch
-Patch8:      mdadm-3.3.2-fix-problem-with-grow-continue.patch
-Patch9:      mdadm-3.3.2-imsm-don-t-call-abort_reshape-in-imsm_manage_reshape.patch
-Patch10:     mdadm-3.3.2-Grow-close-file-descriptor-earlier-to-avoid-still-in.patch
-Patch11:     mdadm-3.3.2-imsm-abort-reshape-if-sync_action-is-not-reshape.patch
-Patch12:     mdadm-3.3.2-imsm-use-timeout-when-waiting-for-reshape-progress.patch
-Patch13:     mdadm-3.3.2-imsm-don-t-update-migration-record-when-reshape-is-i.patch
-Patch14:     mdadm-3.3.2-super-intel-ensure-suspended-region-is-removed-when-.patch
+Patch1:      mdadm-3.4.1-fix-some-type-comparison.patch
+Patch2:      mdadm-3.4-super-intel-ensure-suspended-region-is-removed-when-.patch
+Patch3:      mdadm-3.4-super1-Clear-memory-allocated-for-superblock-bitmap-.patch
 # RHEL customization patches
+Patch4:      mdadm-3.4-IMSM-retry-reading-sync_completed-during-reshape.patch
+Patch5:      mdadm-3.4-imsm-add-handling-of-sync_action-is-equal-to-idle.patch
+Patch6:      mdadm-3.4-imsm-properly-handle-values-of-sync_completed.patch
+Patch7:      mdadm-3.4-The-sys_name-array-in-the-mdinfo-structure-is-20-byt.patch
+Patch8:      mdadm-3.4-Grow_continue_command-remove-dead-code.patch
+Patch9:      mdadm-3.4-check-reshape_active-more-times-before-Grow_continue.patch
+Patch10:     mdadm-3.4-Use-dev_t-for-devnm2devid-and-devid2devnm.patch
+Patch11:     mdadm-3.4-Change-behavior-in-find_free_devnm-when-wrapping-aro.patch
+Patch12:     mdadm-3.4-mdopen-Prevent-overrunning-the-devname-buffer-when-c.patch
+Patch95:     mdadm-3.4-udev-race.patch
 Patch96:     mdadm-3.3.2-skip-rules.patch
 Patch97:     mdadm-3.3-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
+Patch99:     mdadm-3.4-disable-journal.patch
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
 Group:       System Environment/Base
@@ -42,6 +42,8 @@ Requires(preun): systemd-units
 Requires(postun): systemd-units coreutils
 Requires: libreport-filesystem
 
+%define _hardened_build 1
+
 %description 
 The mdadm program is used to create, manage, and monitor Linux MD (software
 RAID) devices.  As such, it provides similar functionality to the raidtools
@@ -52,28 +54,28 @@ file can be used to help with some common tasks.
 %prep
 %setup -q
 
-%patch1 -p1 -b .migration
-%patch2 -p1 -b .resize
-%patch3 -p1 -b .multihba
-%patch4 -p1 -b .secondahci
-%patch5 -p1 -b .nvme
-%patch6 -p1 -b .detail
-%patch7 -p1 -b .efivars
-%patch8 -p1 -b .grow
-%patch9 -p1 -b .noabort
-%patch10 -p1 -b .close
-%patch11 -p1 -b .abort
-%patch12 -p1 -b .timeout
-%patch13 -p1 -b .update
-%patch14 -p1 -b .ensure
+%patch1  -p1 -b .comparision
+%patch2  -p1 -b .stop-reshape
+%patch3  -p1 -b .clear
+%patch4  -p1 -b .retry
+%patch5  -p1 -b .syncaction
+%patch6  -p1 -b .synccompleted
+%patch7  -p1 -b .sysname
+%patch8  -p1 -b .dead
+%patch9  -p1 -b .before
+%patch10  -p1 -b .devt
+%patch11  -p1 -b .wrap
+%patch12  -p1 -b .overrun
 
 # RHEL customization patches
+%patch95 -p1 -b .race
 %patch96 -p1 -b .rules
 %patch97 -p1 -b .udev
 %patch98 -p1 -b .static
+%patch99 -p1 -b .journal
 
 %build
-make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
+make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
 
 %install
 rm -rf %{buildroot}
@@ -132,13 +134,68 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
-* Mon Jun 20 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-7.el7_2.1
-- Fix problem not being possible to stop IMSM RAID during reshape
-- Resolves bz1322282
+* Tue Sep 27 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-14
+- The fix for 1331709 caused a problem with container arrays (IMSM) as
+  these can show up with a valid size of 0. Work around this to only
+  exit for non container arrays.
+- Resolves rhbz#1379194
+  
+* Wed Sep 14 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-13
+- Make udev-md-array-arrays.rules more resilient to races if arrays are
+  assembled and stopped and reassembled quick after each other.
+- Resolves rhbz#1331709
 
-* Thu Sep 17 2015 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.3.2-7
-- Fix race condition when assembling IMSM volumes with mdadm -As
-- Resolves bz1263205
+* Thu Aug 25 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-12
+- Apply additional required patch to fix buffer overrun using long device
+  names
+- Resolves rhbz#1369891
+
+* Wed Aug 24 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-11
+- Fix problem when creating more than 127 md arrays leading to overruns
+- Resolves rhbz#1369891
+
+* Thu Aug 11 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-10
+- Fix fix to enable security through obscurity
+- Resolves rhbz#1225025
+
+* Tue Aug 9 2016 Xiao Ni <xni@redhat.com> - 3.4-9
+- Fix problem about reshape stuck at beginning
+- Resolves rhbz#1172937
+
+* Fri Aug 5 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-8
+- Disable support for creating and reshaping into arrays with journals.
+- Resolves rhbz#1360464
+
+* Mon Jun 20 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-7
+- Fix problem with mdadm large device names overflowing an internal buffer
+- Resolves rhbz#1347749
+
+* Mon Jun 20 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-6
+- Fix problem with reshaping IMSM arrays, where a new reshape could be
+  launched before the first reshape had fully completed, leading to
+  unpected results.
+- Resolves rhbz#1347762
+
+* Thu Jun 9 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-5
+- Enable security through obscurity
+- Resolves rhbz#1225025
+
+* Thu Jun 9 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-4
+- Fix problem with raid0 arrays not being detected by Anaconda due to it
+  setting MALLOC_PERTURB_
+- Resolves rhbz#1324637
+
+* Thu Apr 28 2016 Xiao Ni <xni@redhat.com> - 3.4-3
+- Fix Degraded Raid1 array becomes inactive after rebooting 
+- Resolves rhbz#1290494
+
+* Tue Mar 1 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-2
+- Fix problem where it was not possible to stop an IMSM array during reshape
+- Resolves rhbz#1312837
+
+* Tue Feb 9 2016 Xiao Ni <xni@redhat.com> - 3.4-1
+- Update to mdadm-3.4
+- Resolves rhbz#1273351
 
 * Thu Sep 17 2015 Xiao Ni <xni@redhat.com> - 3.3.2-6
 - Fix issue reshape is stuck
