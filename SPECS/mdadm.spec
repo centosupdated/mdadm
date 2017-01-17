@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     3.4
-Release:     14%{?dist}
+Release:     14%{?dist}.1
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -24,6 +24,7 @@ Patch9:      mdadm-3.4-check-reshape_active-more-times-before-Grow_continue.patc
 Patch10:     mdadm-3.4-Use-dev_t-for-devnm2devid-and-devid2devnm.patch
 Patch11:     mdadm-3.4-Change-behavior-in-find_free_devnm-when-wrapping-aro.patch
 Patch12:     mdadm-3.4-mdopen-Prevent-overrunning-the-devname-buffer-when-c.patch
+Patch13:     mdadm-3.4-monitor-Make-sure-that-last_checkpoint-is-set-to-0-a.patch
 Patch95:     mdadm-3.4-udev-race.patch
 Patch96:     mdadm-3.3.2-skip-rules.patch
 Patch97:     mdadm-3.3-udev.patch
@@ -66,6 +67,7 @@ file can be used to help with some common tasks.
 %patch10  -p1 -b .devt
 %patch11  -p1 -b .wrap
 %patch12  -p1 -b .overrun
+%patch13  -p1 -b .monitorresync
 
 # RHEL customization patches
 %patch95 -p1 -b .race
@@ -134,6 +136,11 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Fri Dec 9 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-14.1
+- Resolve case where a reshape could hang if started right after the
+  completion of a resync. z-stream fix
+- Resolves rhbz#1402434
+
 * Tue Sep 27 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-14
 - The fix for 1331709 caused a problem with container arrays (IMSM) as
   these can show up with a valid size of 0. Work around this to only
