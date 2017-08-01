@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
-Version:     3.4
-Release:     14%{?dist}.1
+Version:     4.0
+Release:     5%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,25 +11,31 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
-Patch1:      mdadm-3.4.1-fix-some-type-comparison.patch
-Patch2:      mdadm-3.4-super-intel-ensure-suspended-region-is-removed-when-.patch
-Patch3:      mdadm-3.4-super1-Clear-memory-allocated-for-superblock-bitmap-.patch
+
+Patch1:      add-man-page-for-symlinks.patch
+Patch2:      specify-enough-length-when-write-to-buffer.patch
+Patch3:      generic-support-for-consistency-policy-and-PPL.patch
+Patch4:      detail-show-consistency-policy.patch
+Patch5:      imsmppl-support.patch
+Patch6:      super1-ppl-support.patch
+Patch7:      add-ppl-and-no-ppl-options-for-update.patch
+Patch8:      support-consistency-policy-change.patch
+Patch9:      imsm-use-rounded-size-for-metadata-initialization.patch
+Patch10:     allow-drives-in-a-container-regardless-of-sector-size.patch
+Patch11:     allocate-buffer-to-support-maximum-sector-size.patch
+Patch12:     dont-allow-disks-with-different-sector-size-in-one.patch
+Patch13:     Allow-more-spare-selection-criteria.patch
+Patch14:     Add-sector-size-as-spare-selection-criterion.patch
+Patch15:     Correct-examine-output-for-4k-disks.patch
+Patch16:     dont-allow-array-geometry-change-with-ppl-enabled.patch
+Patch17:     dont-allow-to-enable-PPL-reshape-in-progress.patch
+
 # RHEL customization patches
-Patch4:      mdadm-3.4-IMSM-retry-reading-sync_completed-during-reshape.patch
-Patch5:      mdadm-3.4-imsm-add-handling-of-sync_action-is-equal-to-idle.patch
-Patch6:      mdadm-3.4-imsm-properly-handle-values-of-sync_completed.patch
-Patch7:      mdadm-3.4-The-sys_name-array-in-the-mdinfo-structure-is-20-byt.patch
-Patch8:      mdadm-3.4-Grow_continue_command-remove-dead-code.patch
-Patch9:      mdadm-3.4-check-reshape_active-more-times-before-Grow_continue.patch
-Patch10:     mdadm-3.4-Use-dev_t-for-devnm2devid-and-devid2devnm.patch
-Patch11:     mdadm-3.4-Change-behavior-in-find_free_devnm-when-wrapping-aro.patch
-Patch12:     mdadm-3.4-mdopen-Prevent-overrunning-the-devname-buffer-when-c.patch
-Patch13:     mdadm-3.4-monitor-Make-sure-that-last_checkpoint-is-set-to-0-a.patch
 Patch95:     mdadm-3.4-udev-race.patch
 Patch96:     mdadm-3.3.2-skip-rules.patch
 Patch97:     mdadm-3.3-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
-Patch99:     mdadm-3.4-disable-journal.patch
+Patch99:     disable-journal.patch
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
 Group:       System Environment/Base
@@ -55,19 +61,23 @@ file can be used to help with some common tasks.
 %prep
 %setup -q
 
-%patch1  -p1 -b .comparision
-%patch2  -p1 -b .stop-reshape
-%patch3  -p1 -b .clear
-%patch4  -p1 -b .retry
-%patch5  -p1 -b .syncaction
-%patch6  -p1 -b .synccompleted
-%patch7  -p1 -b .sysname
-%patch8  -p1 -b .dead
-%patch9  -p1 -b .before
-%patch10  -p1 -b .devt
-%patch11  -p1 -b .wrap
-%patch12  -p1 -b .overrun
-%patch13  -p1 -b .monitorresync
+%patch1 -p1 -b .symlinks
+%patch2 -p1 -b .specify
+%patch3 -p1 -b .generic
+%patch4 -p1 -b .detail
+%patch5 -p1 -b .imsmppl
+%patch6 -p1 -b .super1
+%patch7 -p1 -b .options
+%patch8 -p1 -b .change
+%patch9 -p1 -b .rounded
+%patch10 -p1 -b .regardless
+%patch11 -p1 -b .maximum
+%patch12 -p1 -b .different
+%patch13 -p1 -b .criteria
+%patch14 -p1 -b .criterion
+%patch15 -p1 -b .output
+%patch16 -p1 -b .pplgeometry
+%patch17 -p1 -b .pplreshape
 
 # RHEL customization patches
 %patch95 -p1 -b .race
@@ -136,10 +146,32 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
-* Fri Dec 9 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-14.1
+* Mon Jun 12 2017 Nigel Croxon <ncroxon@redhat.com> - 4.0-5
+- RAID array grow not blocked when PPL is enabled
+- Resolves rhbz#1460141
+
+* Wed May 31 2017 Xiao Ni <xni@redhat.com> - 4.0-4
+- Imsm should not allow combing 512 and 4096 sector size disks in 
+  one volume and Wrong array size shown for array built on 4096 
+  sector size disks
+- Resolves rhbz#1454390 and rhbz#1454379
+
+* Wed May 17 2017 Xiao Ni <xni@redhat.com> - 4.0-3
+- Support for Partial Parity Log
+- Resolves rhbz#1450057
+
+* Thu Apr 13 2017 Nigel Croxon <ncroxon@redhat.com> - 4.0-2
+- Rebuilt for submission
+- Resolves rhbz#1385946
+
+* Sun Feb 26 2017 Xiao Ni <xni@redhat.com> - 4.0-1
+- Update to upstream 4.0
+- Resolves rhbz#1380017
+
+* Wed Nov 16 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-15
 - Resolve case where a reshape could hang if started right after the
-  completion of a resync. z-stream fix
-- Resolves rhbz#1402434
+  completion of a resync.
+- Resolves rhbz#1386700
 
 * Tue Sep 27 2016 Jes Sorensen <Jes.Sorensen@redhat.com> - 3.4-14
 - The fix for 1331709 caused a problem with container arrays (IMSM) as
