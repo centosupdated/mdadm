@@ -17,7 +17,7 @@ diff --git a/super-intel.c b/super-intel.c
 index cfb10d5..e88fe82 100644
 --- a/super-intel.c
 +++ b/super-intel.c
-@@ -5483,6 +5483,22 @@
+@@ -5468,6 +5468,22 @@ static int init_super_imsm(struct supertype *st, mdu_array_info_t *info,
  	return 1;
  }
  
@@ -37,10 +37,10 @@ index cfb10d5..e88fe82 100644
 +	return 1;
 +}
 +
- #ifndef MDASSEMBLE
  static int add_to_super_imsm_volume(struct supertype *st, mdu_disk_info_t *dk,
  				     int fd, char *devname)
-@@ -5523,6 +5539,11 @@
+ {
+@@ -5507,6 +5523,11 @@ static int add_to_super_imsm_volume(struct supertype *st, mdu_disk_info_t *dk,
  		return 1;
  	}
  
@@ -52,7 +52,7 @@ index cfb10d5..e88fe82 100644
  	/* add a pristine spare to the metadata */
  	if (dl->index < 0) {
  		dl->index = super->anchor->num_disks;
-@@ -8484,6 +8505,9 @@
+@@ -8440,6 +8461,9 @@ static struct dl *imsm_add_spare(struct intel_super *super, int slot,
  		if (dl->index == -1 && !activate_new)
  			continue;
  
