@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     4%{?dist}
+Release:     9%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -12,12 +12,33 @@ Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
 
-Patch1:      add-tech-preview-msg-to-raid1-cluster.patch
-Patch2:      imsm-update-metadata-correctly-while-raid10-double-degradation.patch
+Patch1:      0001-Assemble-keep-MD_DISK_FAILFAST-and-MD_DISK_WRITEMOST.patch
+Patch2:      0002-Document-PART-POLICY-lines.patch
+Patch3:      0003-policy-support-devices-with-multiple-paths.patch
+Patch4:      0004-mdcheck-add-systemd-unit-files-to-run-mdcheck.patch
+Patch5:      0005-Monitor-add-system-timer-to-run-oneshot-periodically.patch
+Patch6:      0006-imsm-update-metadata-correctly-while-raid10-double-d.patch
+Patch7:      0007-Assemble-mask-FAILFAST-and-WRITEMOSTLY-flags-when-fi.patch
+Patch8:      0008-Grow-avoid-overflow-in-compute_backup_blocks.patch
+Patch9:      0009-Grow-report-correct-new-chunk-size.patch
+Patch10:     0010-policy.c-prevent-NULL-pointer-referencing.patch
+Patch11:     0011-policy.c-Fix-for-compiler-error.patch
+Patch12:     0012-imsm-finish-recovery-when-drive-with-rebuild-fails.patch
+Patch13:     0013-imsm-fix-reshape-for-2TB-drives.patch
+Patch14:     0014-Fix-spelling-typos.patch
+Patch15:     0015-Detail.c-do-not-skip-first-character-when-calling-xs.patch
+Patch16:     0016-Fix-reshape-for-decreasing-data-offset.patch
+Patch17:     0017-mdadm-tests-add-one-test-case-for-failfast-of-raid1.patch
+Patch18:     0018-mdmon-don-t-attempt-to-manage-new-arrays-when-termin.patch
+Patch19:     0019-mdmon-wait-for-previous-mdmon-to-exit-during-takeove.patch
+Patch20:     0020-Assemble-Fix-starting-array-with-initial-reshape-che.patch
+Patch21:     0021-add-missing-units-to-examine.patch
+Patch22:     0022-imsm-fix-spare-activation-for-old-matrix-arrays.patch
+Patch23:     0023-Create-Block-rounding-size-to-max.patch
+Patch24:     0024-udev-Add-udev-rules-to-create-by-partuuid-for-md-dev.patch
 # RHEL customization patches
 Patch97:     mdadm-3.3-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
-Patch99:     disable-journal.patch
 
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
@@ -44,12 +65,34 @@ file can be used to help with some common tasks.
 %prep
 %setup -q
 
-%patch1 -p1 -b .preview
-%patch2 -p1 -b .degradation
+%patch1 -p1 -b .0001
+%patch2 -p1 -b .0002
+%patch3 -p1 -b .0003
+%patch4 -p1 -b .0004
+%patch5 -p1 -b .0005
+%patch6 -p1 -b .0006
+%patch7 -p1 -b .0007
+%patch8 -p1 -b .0008
+%patch9 -p1 -b .0009
+%patch10 -p1 -b .0010
+%patch11 -p1 -b .0011
+%patch12 -p1 -b .0012
+%patch13 -p1 -b .0013
+%patch14 -p1 -b .0014
+%patch15 -p1 -b .0015
+%patch16 -p1 -b .0016
+%patch17 -p1 -b .0017
+%patch18 -p1 -b .0018
+%patch19 -p1 -b .0019
+%patch20 -p1 -b .0020
+%patch21 -p1 -b .0021
+%patch22 -p1 -b .0022
+%patch23 -p1 -b .0023
+%patch24 -p1 -b .0024
+
 # RHEL customization patches
 %patch97 -p1 -b .udev
 %patch98 -p1 -b .static
-%patch99 -p1 -b .journal
 
 %build
 make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
@@ -111,6 +154,26 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Thu Jul 10 2019 Xiao Ni <xni@redhat.com> - 4.1.9
+- Add --incremental for ddf member disk in udev rule
+- Resolves rhbz#1693583
+
+* Thu Jun 13 2019 Xiao Ni <xni@redhat.com> - 4.1.8
+- Update to latest upstream
+- Resolves rhbz#1661203
+
+* Wed Jun 12 2019 Xiao Ni <xni@redhat.com> - 4.1.7
+- Fix gating test error
+- Resolves rhbz#1682396
+
+* Thu May 23 2019 Xiao Ni <xni@redhat.com> - 4.1.6
+- Enable raid5 journal
+- Resolves rhbz#1691202
+
+* Fri Apr 12 2019 Xiao Ni <xni@redhat.com> - 4.1.5
+- add gating tests
+- Resolves rhbz#1682396
+
 * Fri Jan 11 2019 Xiao Ni <xni@redhat.com> - 4.1.4
 - Disable raid5 journal
 - Resolves rhbz#1664961

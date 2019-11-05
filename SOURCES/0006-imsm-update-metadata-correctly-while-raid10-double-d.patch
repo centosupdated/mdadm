@@ -1,26 +1,29 @@
-commit d7a1fda2769ba272d89de6caeab35d52b73a9c3c
-Author: Mariusz Tkaczyk <mariusz.tkaczyk@intel.com>
-Date:   Wed Oct 17 12:11:41 2018 +0200
+From d7a1fda2769ba272d89de6caeab35d52b73a9c3c Mon Sep 17 00:00:00 2001
+From: Mariusz Tkaczyk <mariusz.tkaczyk@intel.com>
+Date: Wed, 17 Oct 2018 12:11:41 +0200
+Subject: [RHEL7.7 PATCH 06/24] imsm: update metadata correctly while raid10
+ double degradation
 
-    imsm: update metadata correctly while raid10 double degradation
-    
-    Mdmon calls end_migration() when map state changes from normal to
-    degraded. It is not valid because in raid 10 double degradation case
-    mdmon breaks checkpointing but array is still rebuilding.
-    In this case mdmon has to mark map as degraded and continues marking
-    recovery checkpoint in metadata. Migration can be finished only if newly
-    failed device is a rebuilding device.
-    
-    Add catching double degraded to degraded transition. Migration is
-    finished but map state doesn't change, array is still degraded.
-    
-    Update failed_disk_num correctly. If double degradation
-    happens rebuild will start on the lowest slot, but this variable points
-    to the first failed slot. If second fail happens while rebuild this
-    variable shouldn't be updated until rebuild is not finished.
-    
-    Signed-off-by: Mariusz Tkaczyk <mariusz.tkaczyk@intel.com>
-    Signed-off-by: Jes Sorensen <jsorensen@fb.com>
+Mdmon calls end_migration() when map state changes from normal to
+degraded. It is not valid because in raid 10 double degradation case
+mdmon breaks checkpointing but array is still rebuilding.
+In this case mdmon has to mark map as degraded and continues marking
+recovery checkpoint in metadata. Migration can be finished only if newly
+failed device is a rebuilding device.
+
+Add catching double degraded to degraded transition. Migration is
+finished but map state doesn't change, array is still degraded.
+
+Update failed_disk_num correctly. If double degradation
+happens rebuild will start on the lowest slot, but this variable points
+to the first failed slot. If second fail happens while rebuild this
+variable shouldn't be updated until rebuild is not finished.
+
+Signed-off-by: Mariusz Tkaczyk <mariusz.tkaczyk@intel.com>
+Signed-off-by: Jes Sorensen <jsorensen@fb.com>
+---
+ super-intel.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
 diff --git a/super-intel.c b/super-intel.c
 index 6438987..d2035cc 100644
@@ -75,3 +78,6 @@ index 6438987..d2035cc 100644
  				if (a->last_checkpoint < mdi->recovery_start) {
  					a->last_checkpoint =
  						mdi->recovery_start;
+-- 
+2.7.5
+
