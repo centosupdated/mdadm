@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     1%{?dist}
+Release:     4%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -33,6 +33,34 @@ Patch18:     0018-mdmon-don-t-attempt-to-manage-new-arrays-when-termin.patch
 Patch19:     0019-mdmon-wait-for-previous-mdmon-to-exit-during-takeove.patch
 Patch20:     0020-Assemble-Fix-starting-array-with-initial-reshape-che.patch
 Patch21:     0021-add-missing-units-to-examine.patch
+Patch22:     0022-imsm-fix-spare-activation-for-old-matrix-arrays.patch
+Patch23:     0023-Create-Block-rounding-size-to-max.patch
+Patch24:     0024-udev-Add-udev-rules-to-create-by-partuuid-for-md-dev.patch
+Patch25:     0025-mdmon-fix-wrong-array-state-when-disk-fails-during-m.patch
+Patch26:     0026-Enable-probe_roms-to-scan-more-than-6-roms.patch
+Patch27:     0027-super-intel-Fix-issue-with-abs-being-irrelevant.patch
+Patch28:     0028-mdadm.h-Introduced-unaligned-get-put-_unaligned-16-3.patch
+Patch29:     0029-super-intel-Use-put_unaligned-in-split_ull.patch
+Patch30:     0030-mdadm-load-default-sysfs-attributes-after-assemblati.patch
+Patch31:     0031-mdadm.h-include-sysmacros.h-unconditionally.patch
+Patch32:     0032-mdadm-add-no-devices-to-avoid-component-devices-deta.patch
+Patch33:     0033-udev-add-no-devices-option-for-calling-mdadm-detail.patch
+Patch34:     0034-imsm-close-removed-drive-fd.patch
+Patch35:     0035-mdadm-check-value-returned-by-snprintf-against-error.patch
+Patch36:     0036-mdadm-Introduce-new-array-state-broken-for-raid0-lin.patch
+Patch37:     0037-mdadm-force-a-uuid-swap-on-big-endian.patch
+Patch38:     0038-mdadm-md.4-add-the-descriptions-for-bitmap-sysfs-nod.patch
+Patch39:     0039-Init-devlist-as-an-array.patch
+Patch40:     0040-Don-t-need-to-check-recovery-after-re-add-when-no-I-.patch
+Patch41:     0041-udev-allow-for-udev-attribute-reading-bug.patch
+Patch42:     0042-imsm-save-current_vol-number.patch
+Patch43:     0043-imsm-allow-to-specify-second-volume-size.patch
+Patch44:     0044-mdcheck-when-mdcheck_start-is-enabled-enable-mdcheck.patch
+Patch45:     0045-mdcheck-use-to-pass-variable-to-mdcheck.patch
+Patch46:     0046-SUSE-mdadm_env.sh-handle-MDADM_CHECK_DURATION.patch
+Patch47:     0047-super-intel-don-t-mark-structs-packed-unnecessarily.patch
+Patch48:     0048-Remove-unused-code.patch
+Patch49:     0049-imsm-return-correct-uuid-for-volume-in-detail.patch
 
 # RHEL customization patches
 Patch195:    mdadm-3.4-udev-race.patch
@@ -85,6 +113,34 @@ file can be used to help with some common tasks.
 %patch19 -p1 -b  .0019
 %patch20 -p1 -b  .0020 
 %patch21 -p1 -b  .0021
+%patch22 -p1 -b  .0022
+%patch23 -p1 -b  .0023
+%patch24 -p1 -b  .0024
+%patch25 -p1 -b  .0025
+%patch26 -p1 -b  .0026
+%patch27 -p1 -b  .0027
+%patch28 -p1 -b  .0028
+%patch29 -p1 -b  .0029
+%patch30 -p1 -b  .0030
+%patch31 -p1 -b  .0031
+%patch32 -p1 -b  .0032
+%patch33 -p1 -b  .0033
+%patch34 -p1 -b  .0034
+%patch35 -p1 -b  .0035
+%patch36 -p1 -b  .0036
+%patch37 -p1 -b  .0037
+%patch38 -p1 -b  .0038
+%patch39 -p1 -b  .0039
+%patch40 -p1 -b  .0040
+%patch41 -p1 -b  .0041
+%patch42 -p1 -b  .0042
+%patch43 -p1 -b  .0043
+%patch44 -p1 -b  .0044
+%patch45 -p1 -b  .0045
+%patch46 -p1 -b  .0046
+%patch47 -p1 -b  .0047
+%patch48 -p1 -b  .0048
+%patch49 -p1 -b  .0049
 
 # RHEL customization patches
 %patch195 -p1 -b .race
@@ -152,6 +208,18 @@ rm -rf %{buildroot}
 /etc/libreport/events.d/*
 
 %changelog
+* Wed Feb 12 2020 Xiao Ni <xni@redhat.com> - 4.1.4
+- Innorrect UUID reported in volume detail
+- Resolves rhbz#1789816
+
+* Fri Nov 29 2019 Xiao Ni <xni@redhat.com> - 4.1.3
+- Fix CI building error
+- Resolves rhbz#1773607
+
+* Fri Nov 22 2019 Xiao Ni <xni@redhat.com> - 4.1.2
+- imsm: fix spare activation for old matrix arrays
+- Resolves rhbz#1773607
+
 * Mon Mar 11 2019 Xiao Ni <xni@redhat.com> - 4.1.1
 - Update to upstream 4.1 and backport 21 patches after 4.1
 - Resolves rhbz#1641473
