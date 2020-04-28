@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     9%{?dist}
+Release:     13%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,6 +11,8 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
+Source9:     mdcheck
+Source10:    mdadm_env.sh
 
 Patch1:      0001-Assemble-keep-MD_DISK_FAILFAST-and-MD_DISK_WRITEMOST.patch
 Patch2:      0002-Document-PART-POLICY-lines.patch
@@ -36,6 +38,45 @@ Patch21:     0021-add-missing-units-to-examine.patch
 Patch22:     0022-imsm-fix-spare-activation-for-old-matrix-arrays.patch
 Patch23:     0023-Create-Block-rounding-size-to-max.patch
 Patch24:     0024-udev-Add-udev-rules-to-create-by-partuuid-for-md-dev.patch
+Patch25:     0025-mdmon-fix-wrong-array-state-when-disk-fails-during-m.patch
+Patch26:     0026-Enable-probe_roms-to-scan-more-than-6-roms.patch
+Patch27:     0027-super-intel-Fix-issue-with-abs-being-irrelevant.patch
+Patch28:     0028-mdadm.h-Introduced-unaligned-get-put-_unaligned-16-3.patch
+Patch29:     0029-super-intel-Use-put_unaligned-in-split_ull.patch
+Patch30:     0030-mdadm-load-default-sysfs-attributes-after-assemblati.patch
+Patch31:     0031-mdadm.h-include-sysmacros.h-unconditionally.patch
+Patch32:     0032-mdadm-add-no-devices-to-avoid-component-devices-deta.patch
+Patch33:     0033-udev-add-no-devices-option-for-calling-mdadm-detail.patch
+Patch34:     0034-imsm-close-removed-drive-fd.patch
+Patch35:     0035-mdadm-check-value-returned-by-snprintf-against-error.patch
+Patch36:     0036-mdadm-Introduce-new-array-state-broken-for-raid0-lin.patch
+Patch37:     0037-mdadm-force-a-uuid-swap-on-big-endian.patch
+Patch38:     0038-mdadm-md.4-add-the-descriptions-for-bitmap-sysfs-nod.patch
+Patch39:     0039-Init-devlist-as-an-array.patch
+Patch40:     0040-Don-t-need-to-check-recovery-after-re-add-when-no-I-.patch
+Patch41:     0041-udev-allow-for-udev-attribute-reading-bug.patch
+Patch42:     0042-imsm-save-current_vol-number.patch
+Patch43:     0043-imsm-allow-to-specify-second-volume-size.patch
+Patch44:     0044-mdcheck-when-mdcheck_start-is-enabled-enable-mdcheck.patch
+Patch45:     0045-mdcheck-use-to-pass-variable-to-mdcheck.patch
+Patch46:     0046-SUSE-mdadm_env.sh-handle-MDADM_CHECK_DURATION.patch
+Patch47:     0047-super-intel-don-t-mark-structs-packed-unnecessarily.patch
+Patch48:     0048-mdcheck-service-can-t-start-succesfully-because-of-s.patch
+Patch49:     0049-Remove-last-traces-of-HOT_ADD_DISK.patch
+Patch50:     0050-Fix-up-a-few-formatting-issues.patch
+Patch51:     0051-Remove-unused-code.patch
+Patch52:     0052-imsm-return-correct-uuid-for-volume-in-detail.patch
+Patch53:     0053-imsm-Change-the-way-of-printing-nvme-drives-in-detai.patch
+Patch54:     0054-Create-add-support-for-RAID0-layouts.patch
+Patch55:     0055-Assemble-add-support-for-RAID0-layouts.patch
+Patch56:     0056-Respect-CROSS_COMPILE-when-CC-is-the-default.patch
+Patch57:     0057-Change-warning-message.patch
+Patch58:     0058-Manage-Remove-the-legacy-code-for-md-driver-prior-to.patch
+Patch59:     0059-imsm-Update-grow-manual.patch
+Patch60:     0060-Add-support-for-Tebibytes.patch
+Patch61:     0061-imsm-fill-working_disks-according-to-metadata.patch
+Patch62:     0062-Remove-the-legacy-whitespace.patch
+
 # RHEL customization patches
 Patch97:     mdadm-3.3-udev.patch
 Patch98:     mdadm-2.5.2-static.patch
@@ -89,6 +130,44 @@ file can be used to help with some common tasks.
 %patch22 -p1 -b .0022
 %patch23 -p1 -b .0023
 %patch24 -p1 -b .0024
+%patch25 -p1 -b .0025
+%patch26 -p1 -b .0026
+%patch27 -p1 -b .0027
+%patch28 -p1 -b .0028
+%patch29 -p1 -b .0029
+%patch30 -p1 -b .0030
+%patch31 -p1 -b .0031
+%patch32 -p1 -b .0032
+%patch33 -p1 -b .0033
+%patch34 -p1 -b .0034
+%patch35 -p1 -b .0035
+%patch36 -p1 -b .0036
+%patch37 -p1 -b .0037
+%patch38 -p1 -b .0038
+%patch39 -p1 -b .0039
+%patch40 -p1 -b .0040
+%patch41 -p1 -b .0041
+%patch42 -p1 -b .0042
+%patch43 -p1 -b .0043
+%patch44 -p1 -b .0044
+%patch45 -p1 -b .0045
+%patch46 -p1 -b .0046
+%patch47 -p1 -b .0047
+%patch48 -p1 -b .0048
+%patch49 -p1 -b .0049
+%patch50 -p1 -b .0050
+%patch51 -p1 -b .0051
+%patch52 -p1 -b .0052
+%patch53 -p1 -b .0053
+%patch54 -p1 -b .0054
+%patch55 -p1 -b .0055
+%patch56 -p1 -b .0056
+%patch57 -p1 -b .0057
+%patch58 -p1 -b .0058
+%patch59 -p1 -b .0059
+%patch60 -p1 -b .0060
+%patch61 -p1 -b .0061
+%patch62 -p1 -b .0062
 
 # RHEL customization patches
 %patch97 -p1 -b .udev
@@ -105,6 +184,10 @@ install -Dp -m 644 %{SOURCE3} %{buildroot}%{_udevrulesdir}/65-md-incremental.rul
 install -Dp -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/raid-check
 install -Dp -m 644 %{SOURCE5} %{buildroot}%{_sysconfdir}/cron.d/raid-check
 mkdir -p -m 710 %{buildroot}/var/run/mdadm
+mkdir -p -m 700 %{buildroot}/usr/share/mdadm
+mkdir -p -m 700 %{buildroot}/usr/lib/mdadm
+install -Dp -m 755 %{SOURCE9} %{buildroot}/usr/share/mdadm/mdcheck
+install -Dp -m 755 %{SOURCE10} %{buildroot}/usr/lib/mdadm/mdadm_env.sh
 
 # systemd
 mkdir -p %{buildroot}%{_unitdir}
@@ -152,9 +235,27 @@ rm -rf %{buildroot}
 %dir %{_localstatedir}/run/%{name}/
 %config(noreplace) %{_tmpfilesdir}/%{name}.conf
 /etc/libreport/events.d/*
+/usr/share/mdadm/mdcheck
+/usr/lib/mdadm/mdadm_env.sh
 
 %changelog
-* Thu Jul 10 2019 Xiao Ni <xni@redhat.com> - 4.1.9
+* Fri Feb 28 2020 Xiao Ni <xni@redhat.com> - 4.1.13
+- Remove the unnecessary whitespace in .service file
+- Resolves rhbz#1803470
+
+* Tue Feb 11 2020 Xiao Ni <xni@redhat.com> - 4.1.12
+- Update mdadm to latest upstream && change tmpfiles directory && correct changelog date
+- Resolves rhbz#1800521 and rhbz#1657265
+
+* Sun Feb 09 2020 Xiao Ni <xni@redhat.com> - 4.1.11
+- mdcheck start service can't start
+- Resolves rhbz#1769823
+
+* Fri Nov 15 2019 Xiao Ni <xni@redhat.com> - 4.1.10
+- Update mdadm to latest upstream
+- Resolves rhbz#1721937
+
+* Wed Jul 10 2019 Xiao Ni <xni@redhat.com> - 4.1.9
 - Add --incremental for ddf member disk in udev rule
 - Resolves rhbz#1693583
 
