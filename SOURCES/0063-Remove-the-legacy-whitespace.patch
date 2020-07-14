@@ -1,15 +1,19 @@
-commit fd38b8ea80ff8e0317e12d1d70431148ceedd5fd
-Author: Xiao Ni <xni@redhat.com>
-Date:   Tue Feb 11 21:44:15 2020 +0800
+From fd38b8ea80ff8e0317e12d1d70431148ceedd5fd Mon Sep 17 00:00:00 2001
+From: Xiao Ni <xni@redhat.com>
+Date: Tue, 11 Feb 2020 21:44:15 +0800
+Subject: [RHEL7.9 PATCH 63/77] Remove the legacy whitespace
 
-    Remove the legacy whitespace
-    
-    The whitespace between Environment= and the true value causes confusion.
-    To avoid confusing other people in future, remove the whitespace to keep
-    it a simple, unambiguous syntax
-    
-    Signed-off-by: Xiao Ni <xni@redhat.com>
-    Signed-off-by: Jes Sorensen <jsorensen@fb.com>
+The whitespace between Environment= and the true value causes confusion.
+To avoid confusing other people in future, remove the whitespace to keep
+it a simple, unambiguous syntax
+
+Signed-off-by: Xiao Ni <xni@redhat.com>
+Signed-off-by: Jes Sorensen <jsorensen@fb.com>
+---
+ systemd/mdcheck_continue.service  | 2 +-
+ systemd/mdcheck_start.service     | 2 +-
+ systemd/mdmonitor-oneshot.service | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/systemd/mdcheck_continue.service b/systemd/mdcheck_continue.service
 index aa02dde..854317f 100644
@@ -50,3 +54,6 @@ index fd469b1..373955a 100644
  EnvironmentFile=-/run/sysconfig/mdadm
  ExecStartPre=-/usr/lib/mdadm/mdadm_env.sh
  ExecStart=BINDIR/mdadm --monitor --oneshot $MDADM_MONITOR_ARGS
+-- 
+2.7.5
+
