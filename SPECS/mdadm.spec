@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     10%{?dist}
+Release:     14%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,6 +11,8 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
+Source9:     mdcheck
+Source10:    mdadm_env.sh
 
 Patch1:      0001-Assemble-keep-MD_DISK_FAILFAST-and-MD_DISK_WRITEMOST.patch
 Patch2:      0002-Document-PART-POLICY-lines.patch
@@ -59,6 +61,36 @@ Patch44:     0044-mdcheck-when-mdcheck_start-is-enabled-enable-mdcheck.patch
 Patch45:     0045-mdcheck-use-to-pass-variable-to-mdcheck.patch
 Patch46:     0046-SUSE-mdadm_env.sh-handle-MDADM_CHECK_DURATION.patch
 Patch47:     0047-super-intel-don-t-mark-structs-packed-unnecessarily.patch
+Patch48:     0048-mdcheck-service-can-t-start-succesfully-because-of-s.patch
+Patch49:     0049-Remove-last-traces-of-HOT_ADD_DISK.patch
+Patch50:     0050-Fix-up-a-few-formatting-issues.patch
+Patch51:     0051-Remove-unused-code.patch
+Patch52:     0052-imsm-return-correct-uuid-for-volume-in-detail.patch
+Patch53:     0053-imsm-Change-the-way-of-printing-nvme-drives-in-detai.patch
+Patch54:     0054-Create-add-support-for-RAID0-layouts.patch
+Patch55:     0055-Assemble-add-support-for-RAID0-layouts.patch
+Patch56:     0056-Respect-CROSS_COMPILE-when-CC-is-the-default.patch
+Patch57:     0057-Change-warning-message.patch
+Patch58:     0058-Manage-Remove-the-legacy-code-for-md-driver-prior-to.patch
+Patch59:     0059-imsm-Update-grow-manual.patch
+Patch60:     0060-Add-support-for-Tebibytes.patch
+Patch61:     0061-imsm-fill-working_disks-according-to-metadata.patch
+Patch62:     0062-mdadm.8-add-note-information-for-raid0-growing-opera.patch
+Patch63:     0063-Remove-the-legacy-whitespace.patch
+Patch64:     0064-imsm-pass-subarray-id-to-kill_subarray-function.patch
+Patch65:     0065-imsm-Remove-dump-restore-implementation.patch
+Patch66:     0066-imsm-Correct-minimal-device-size.patch
+Patch67:     0067-Detail-show-correct-bitmap-info-for-cluster-raid-dev.patch
+Patch68:     0068-imsm-support-the-Array-Creation-Time-field-in-metada.patch
+Patch69:     0069-imsm-show-Subarray-and-Volume-ID-in-examine-output.patch
+Patch70:     0070-udev-Ignore-change-event-for-imsm.patch
+Patch71:     0071-Monitor-improve-check_one_sharer-for-checking-duplic.patch
+Patch72:     0072-Detail-adding-sync-status-for-cluster-device.patch
+Patch73:     0073-Manage-imsm-Write-metadata-before-add.patch
+Patch74:     0074-Assemble-print-error-message-if-mdadm-fails-assembli.patch
+Patch75:     0075-clean-up-meaning-of-small-typo.patch
+Patch76:     0076-Assemble.c-respect-force-flag.patch
+Patch77:     0077-mdcheck-Log-when-done.patch
 
 # RHEL customization patches
 Patch97:     mdadm-3.3-udev.patch
@@ -136,6 +168,36 @@ file can be used to help with some common tasks.
 %patch45 -p1 -b .0045
 %patch46 -p1 -b .0046
 %patch47 -p1 -b .0047
+%patch48 -p1 -b .0048
+%patch49 -p1 -b .0049
+%patch50 -p1 -b .0050
+%patch51 -p1 -b .0051
+%patch52 -p1 -b .0052
+%patch53 -p1 -b .0053
+%patch54 -p1 -b .0054
+%patch55 -p1 -b .0055
+%patch56 -p1 -b .0056
+%patch57 -p1 -b .0057
+%patch58 -p1 -b .0058
+%patch59 -p1 -b .0059
+%patch60 -p1 -b .0060
+%patch61 -p1 -b .0061
+%patch62 -p1 -b .0062
+%patch63 -p1 -b .0063
+%patch64 -p1 -b .0064
+%patch65 -p1 -b .0065
+%patch66 -p1 -b .0066
+%patch67 -p1 -b .0067
+%patch68 -p1 -b .0068
+%patch69 -p1 -b .0069
+%patch70 -p1 -b .0070
+%patch71 -p1 -b .0071
+%patch72 -p1 -b .0072
+%patch73 -p1 -b .0073
+%patch74 -p1 -b .0074
+%patch75 -p1 -b .0075
+%patch76 -p1 -b .0076
+%patch77 -p1 -b .0077
 
 # RHEL customization patches
 %patch97 -p1 -b .udev
@@ -152,6 +214,10 @@ install -Dp -m 644 %{SOURCE3} %{buildroot}%{_udevrulesdir}/65-md-incremental.rul
 install -Dp -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/raid-check
 install -Dp -m 644 %{SOURCE5} %{buildroot}%{_sysconfdir}/cron.d/raid-check
 mkdir -p -m 710 %{buildroot}/var/run/mdadm
+mkdir -p -m 700 %{buildroot}/usr/share/mdadm
+mkdir -p -m 700 %{buildroot}/usr/lib/mdadm
+install -Dp -m 755 %{SOURCE9} %{buildroot}/usr/share/mdadm/mdcheck
+install -Dp -m 755 %{SOURCE10} %{buildroot}/usr/lib/mdadm/mdadm_env.sh
 
 # systemd
 mkdir -p %{buildroot}%{_unitdir}
@@ -199,13 +265,31 @@ rm -rf %{buildroot}
 %dir %{_localstatedir}/run/%{name}/
 %config(noreplace) %{_tmpfilesdir}/%{name}.conf
 /etc/libreport/events.d/*
+/usr/share/mdadm/mdcheck
+/usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Fri Jun 05 2020 Xiao Ni <xni@redhat.com> - 4.1.14
+- Update to latest upstream
+- Resolves rhbz#1780501
+
+* Fri Feb 28 2020 Xiao Ni <xni@redhat.com> - 4.1.13
+- Remove the unnecessary whitespace in .service file
+- Resolves rhbz#1803470
+
+* Tue Feb 11 2020 Xiao Ni <xni@redhat.com> - 4.1.12
+- Update mdadm to latest upstream && change tmpfiles directory && correct changelog date
+- Resolves rhbz#1800521 and rhbz#1657265
+
+* Sun Feb 09 2020 Xiao Ni <xni@redhat.com> - 4.1.11
+- mdcheck start service can't start
+- Resolves rhbz#1769823
+
 * Fri Nov 15 2019 Xiao Ni <xni@redhat.com> - 4.1.10
 - Update mdadm to latest upstream
 - Resolves rhbz#1721937
 
-* Thu Jul 10 2019 Xiao Ni <xni@redhat.com> - 4.1.9
+* Wed Jul 10 2019 Xiao Ni <xni@redhat.com> - 4.1.9
 - Add --incremental for ddf member disk in udev rule
 - Resolves rhbz#1693583
 
