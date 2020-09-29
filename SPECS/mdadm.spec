@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     4%{?dist}
+Release:     6%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -11,6 +11,7 @@ Source5:     mdadm-cron
 Source6:     mdmonitor.service
 Source7:     mdadm.conf
 Source8:     mdadm_event.conf
+Source9:     mdcheck
 
 Patch1:      0001-Assemble-keep-MD_DISK_FAILFAST-and-MD_DISK_WRITEMOST.patch
 Patch2:      0002-Document-PART-POLICY-lines.patch
@@ -61,12 +62,34 @@ Patch46:     0046-SUSE-mdadm_env.sh-handle-MDADM_CHECK_DURATION.patch
 Patch47:     0047-super-intel-don-t-mark-structs-packed-unnecessarily.patch
 Patch48:     0048-Remove-unused-code.patch
 Patch49:     0049-imsm-return-correct-uuid-for-volume-in-detail.patch
+Patch50:     0050-imsm-Change-the-way-of-printing-nvme-drives-in-detai.patch
+Patch53:     0053-Respect-CROSS_COMPILE-when-CC-is-the-default.patch
+Patch54:     0054-Change-warning-message.patch
+Patch55:     0055-mdcheck-service-can-t-start-succesfully-because-of-s.patch
+Patch56:     0056-imsm-Update-grow-manual.patch
+Patch57:     0057-Add-support-for-Tebibytes.patch
+Patch58:     0058-imsm-fill-working_disks-according-to-metadata.patch
+Patch59:     0059-mdadm.8-add-note-information-for-raid0-growing-opera.patch
+Patch60:     0060-Remove-the-legacy-whitespace.patch
+Patch61:     0061-imsm-pass-subarray-id-to-kill_subarray-function.patch
+Patch62:     0062-imsm-Remove-dump-restore-implementation.patch
+Patch63:     0063-imsm-Correct-minimal-device-size.patch
+Patch64:     0064-Detail-show-correct-bitmap-info-for-cluster-raid-dev.patch
+Patch65:     0065-imsm-support-the-Array-Creation-Time-field-in-metada.patch
+Patch66:     0066-imsm-show-Subarray-and-Volume-ID-in-examine-output.patch
+Patch67:     0067-udev-Ignore-change-event-for-imsm.patch
+Patch68:     0068-Monitor-improve-check_one_sharer-for-checking-duplic.patch
+Patch69:     0069-Detail-adding-sync-status-for-cluster-device.patch
+Patch70:     0070-Manage-imsm-Write-metadata-before-add.patch
+Patch71:     0071-Assemble-print-error-message-if-mdadm-fails-assembli.patch
 
 # RHEL customization patches
 Patch195:    mdadm-3.4-udev-race.patch
 Patch196:    mdadm-3.3.2-skip-rules.patch
 Patch197:    mdadm-3.3-udev.patch
 Patch198:    mdadm-2.5.2-static.patch
+Patch199:    mdcheck-continue.patch
+Patch200:    mdcheck-start.patch
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
 Group:       System Environment/Base
@@ -141,12 +164,34 @@ file can be used to help with some common tasks.
 %patch47 -p1 -b  .0047
 %patch48 -p1 -b  .0048
 %patch49 -p1 -b  .0049
+%patch50 -p1 -b  .0050
+%patch53 -p1 -b  .0053
+%patch54 -p1 -b  .0054
+%patch55 -p1 -b  .0055
+%patch56 -p1 -b  .0056
+%patch57 -p1 -b  .0057
+%patch58 -p1 -b  .0058
+%patch59 -p1 -b  .0059
+%patch60 -p1 -b  .0060
+%patch61 -p1 -b  .0061
+%patch62 -p1 -b  .0062
+%patch63 -p1 -b  .0063
+%patch64 -p1 -b  .0064
+%patch65 -p1 -b  .0065
+%patch66 -p1 -b  .0066
+%patch67 -p1 -b  .0067
+%patch68 -p1 -b  .0068
+%patch69 -p1 -b  .0069
+%patch70 -p1 -b  .0070
+%patch71 -p1 -b  .0071
 
 # RHEL customization patches
 %patch195 -p1 -b .race
 %patch196 -p1 -b .rules
 %patch197 -p1 -b .udev
 %patch198 -p1 -b .static
+%patch199 -p1 -b .mdcheck-continue
+%patch200 -p1 -b .mdcheck-start
 
 %build
 make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
@@ -159,6 +204,8 @@ install -Dp -m 644 %{SOURCE3} %{buildroot}%{_udevrulesdir}/65-md-incremental.rul
 install -Dp -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/raid-check
 install -Dp -m 644 %{SOURCE5} %{buildroot}%{_sysconfdir}/cron.d/raid-check
 mkdir -p -m 700 %{buildroot}/var/run/mdadm
+mkdir -p -m 700 %{buildroot}/usr/share/mdadm
+install -Dp -m 755 %{SOURCE9} %{buildroot}/usr/share/mdadm/mdcheck
 
 # systemd
 mkdir -p %{buildroot}%{_unitdir}
@@ -206,8 +253,17 @@ rm -rf %{buildroot}
 %dir %{_localstatedir}/run/%{name}/
 %config(noreplace) %{_tmpfilesdir}/%{name}.conf
 /etc/libreport/events.d/*
+/usr/share/mdadm/mdcheck
 
 %changelog
+* Sat May 09 2020 Xiao Ni <xni@redhat.com> - 4.1.6
+- Update mdadm to latest upstream
+- Resolves rhbz#1801605
+
+* Fri Apr 03 2020 Xiao Ni <xni@redhat.com> - 4.1.5
+- mdcheck continue/start service has grammer error
+- Resolves rhbz#1774354
+
 * Wed Feb 12 2020 Xiao Ni <xni@redhat.com> - 4.1.4
 - Innorrect UUID reported in volume detail
 - Resolves rhbz#1789816
