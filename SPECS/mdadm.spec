@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     13%{?dist}
+Release:     14%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -75,7 +75,22 @@ Patch58:     0058-Manage-Remove-the-legacy-code-for-md-driver-prior-to.patch
 Patch59:     0059-imsm-Update-grow-manual.patch
 Patch60:     0060-Add-support-for-Tebibytes.patch
 Patch61:     0061-imsm-fill-working_disks-according-to-metadata.patch
-Patch62:     0062-Remove-the-legacy-whitespace.patch
+Patch62:     0062-mdadm.8-add-note-information-for-raid0-growing-opera.patch
+Patch63:     0063-Remove-the-legacy-whitespace.patch
+Patch64:     0064-imsm-pass-subarray-id-to-kill_subarray-function.patch
+Patch65:     0065-imsm-Remove-dump-restore-implementation.patch
+Patch66:     0066-imsm-Correct-minimal-device-size.patch
+Patch67:     0067-Detail-show-correct-bitmap-info-for-cluster-raid-dev.patch
+Patch68:     0068-imsm-support-the-Array-Creation-Time-field-in-metada.patch
+Patch69:     0069-imsm-show-Subarray-and-Volume-ID-in-examine-output.patch
+Patch70:     0070-udev-Ignore-change-event-for-imsm.patch
+Patch71:     0071-Monitor-improve-check_one_sharer-for-checking-duplic.patch
+Patch72:     0072-Detail-adding-sync-status-for-cluster-device.patch
+Patch73:     0073-Manage-imsm-Write-metadata-before-add.patch
+Patch74:     0074-Assemble-print-error-message-if-mdadm-fails-assembli.patch
+Patch75:     0075-clean-up-meaning-of-small-typo.patch
+Patch76:     0076-Assemble.c-respect-force-flag.patch
+Patch77:     0077-mdcheck-Log-when-done.patch
 
 # RHEL customization patches
 Patch97:     mdadm-3.3-udev.patch
@@ -168,6 +183,21 @@ file can be used to help with some common tasks.
 %patch60 -p1 -b .0060
 %patch61 -p1 -b .0061
 %patch62 -p1 -b .0062
+%patch63 -p1 -b .0063
+%patch64 -p1 -b .0064
+%patch65 -p1 -b .0065
+%patch66 -p1 -b .0066
+%patch67 -p1 -b .0067
+%patch68 -p1 -b .0068
+%patch69 -p1 -b .0069
+%patch70 -p1 -b .0070
+%patch71 -p1 -b .0071
+%patch72 -p1 -b .0072
+%patch73 -p1 -b .0073
+%patch74 -p1 -b .0074
+%patch75 -p1 -b .0075
+%patch76 -p1 -b .0076
+%patch77 -p1 -b .0077
 
 # RHEL customization patches
 %patch97 -p1 -b .udev
@@ -239,6 +269,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Fri Jun 05 2020 Xiao Ni <xni@redhat.com> - 4.1.14
+- Update to latest upstream
+- Resolves rhbz#1780501
+
 * Fri Feb 28 2020 Xiao Ni <xni@redhat.com> - 4.1.13
 - Remove the unnecessary whitespace in .service file
 - Resolves rhbz#1803470
