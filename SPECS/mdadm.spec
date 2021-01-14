@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     14%{?dist}
+Release:     15%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -91,10 +91,41 @@ Patch74:     0074-Assemble-print-error-message-if-mdadm-fails-assembli.patch
 Patch75:     0075-clean-up-meaning-of-small-typo.patch
 Patch76:     0076-Assemble.c-respect-force-flag.patch
 Patch77:     0077-mdcheck-Log-when-done.patch
+Patch78:     0078-Makefile-add-EXTRAVERSION-support.patch
+Patch79:     0079-uuid.c-split-uuid-stuffs-from-util.c.patch
+Patch80:     0080-Include-count-for-0-character-when-using-strncpy-to-.patch
+Patch81:     0081-restripe-fix-ignoring-return-value-of-read-and-lseek.patch
+Patch82:     0082-Block-overwriting-existing-links-while-manual-assemb.patch
+Patch83:     0083-Detect-too-small-device-error-rather-than-underflow-.patch
+Patch84:     0084-Use-more-secure-HTTPS-URLs.patch
+Patch85:     0085-Update-link-to-Intel-page-for-IMSM.patch
+Patch86:     0086-mdadm-Grow-prevent-md-s-fd-from-being-occupied-durin.patch
+Patch87:     0087-Specify-nodes-number-when-updating-cluster-nodes.patch
+Patch88:     0088-mdadm-md.4-update-path-to-in-kernel-tree-documentati.patch
+Patch89:     0089-manual-update-examine-badblocks.patch
+Patch90:     0090-Detail-show-correct-raid-level-when-the-array-is-ina.patch
+Patch91:     0091-Don-t-create-bitmap-for-raid5-with-journal-disk.patch
+Patch92:     0092-Monitor-refresh-mdstat-fd-after-select.patch
+Patch93:     0093-Monitor-stop-notifing-about-containers.patch
+Patch94:     0094-mdmonitor-set-small-delay-once.patch
+Patch95:     0095-Check-if-other-Monitor-instance-running-before-fork.patch
+Patch96:     0096-Super1-allow-RAID0-layout-setting-to-be-removed.patch
+Patch97:     0097-Detail-fix-segfault-during-IMSM-raid-creation.patch
+Patch98:     0098-Create.c-close-mdfd-and-generate-uevent.patch
+Patch99:     0099-imsm-update-num_data_stripes-according-to-dev_size.patch
+Patch100:    0100-imsm-remove-redundant-calls-to-imsm_get_map.patch
+Patch101:    0101-Monitor-don-t-use-default-modes-when-creating-a-file.patch
+Patch102:    0102-imsm-limit-support-to-first-NVMe-namespace.patch
+Patch103:    0103-mdadm-Unify-forks-behaviour.patch
+Patch104:    0104-mdadm-Detail-show-correct-state-for-clustered-array.patch
+Patch105:    0105-Make-target-to-install-binaries-only.patch
+Patch106:    0106-udev-start-grow-service-automatically.patch
+Patch107:    0107-Incremental-Remove-redundant-spare-movement-logic.patch
+Patch108:    0108-Dump-get-stat-from-a-wrong-metadata-file-when-restor.patch
 
 # RHEL customization patches
-Patch97:     mdadm-3.3-udev.patch
-Patch98:     mdadm-2.5.2-static.patch
+Patch200:     mdadm-3.3-udev.patch
+Patch201:     mdadm-2.5.2-static.patch
 
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
@@ -198,10 +229,41 @@ file can be used to help with some common tasks.
 %patch75 -p1 -b .0075
 %patch76 -p1 -b .0076
 %patch77 -p1 -b .0077
+%patch78 -p1 -b .0078
+%patch79 -p1 -b .0079
+%patch80 -p1 -b .0080
+%patch81 -p1 -b .0081
+%patch82 -p1 -b .0082
+%patch83 -p1 -b .0083
+%patch84 -p1 -b .0084
+%patch85 -p1 -b .0085
+%patch86 -p1 -b .0086
+%patch87 -p1 -b .0087
+%patch88 -p1 -b .0088
+%patch89 -p1 -b .0089
+%patch90 -p1 -b .0090
+%patch91 -p1 -b .0091
+%patch92 -p1 -b .0092
+%patch93 -p1 -b .0093
+%patch94 -p1 -b .0094
+%patch95 -p1 -b .0095
+%patch96 -p1 -b .0096
+%patch97 -p1 -b .0097
+%patch98 -p1 -b .0098
+%patch99 -p1 -b .0099
+%patch100 -p1 -b .0100
+%patch101 -p1 -b .0101
+%patch102 -p1 -b .0102
+%patch103 -p1 -b .0103
+%patch104 -p1 -b .0104
+%patch105 -p1 -b .0105
+%patch106 -p1 -b .0106
+%patch107 -p1 -b .0107
+%patch108 -p1 -b .0108
 
 # RHEL customization patches
-%patch97 -p1 -b .udev
-%patch98 -p1 -b .static
+%patch200 -p1 -b .udev
+%patch201 -p1 -b .static
 
 %build
 make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
@@ -269,6 +331,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Mon Jan 11 2021 Xiao Ni <xni@redhat.com> - 4.1.15
+- Update to latest upstream
+- Resolves rhbz#1838005
+
 * Fri Jun 05 2020 Xiao Ni <xni@redhat.com> - 4.1.14
 - Update to latest upstream
 - Resolves rhbz#1780501
