@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     6%{?dist}
+Release:     7%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -84,6 +84,7 @@ Patch70:     0070-Manage-imsm-Write-metadata-before-add.patch
 Patch71:     0071-Assemble-print-error-message-if-mdadm-fails-assembli.patch
 
 # RHEL customization patches
+Patch194:    disable-journal.patch
 Patch195:    mdadm-3.4-udev-race.patch
 Patch196:    mdadm-3.3.2-skip-rules.patch
 Patch197:    mdadm-3.3-udev.patch
@@ -186,6 +187,7 @@ file can be used to help with some common tasks.
 %patch71 -p1 -b  .0071
 
 # RHEL customization patches
+%patch194 -p1 -b .disable
 %patch195 -p1 -b .race
 %patch196 -p1 -b .rules
 %patch197 -p1 -b .udev
@@ -256,6 +258,10 @@ rm -rf %{buildroot}
 /usr/share/mdadm/mdcheck
 
 %changelog
+* Mon Sep 21 2020 Xiao Ni <xni@redhat.com> - 4.1.7
+- Disable raid5 journal
+- Resolves rhbz#1875457
+
 * Sat May 09 2020 Xiao Ni <xni@redhat.com> - 4.1.6
 - Update mdadm to latest upstream
 - Resolves rhbz#1801605
