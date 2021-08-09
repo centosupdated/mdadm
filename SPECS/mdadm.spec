@@ -1,8 +1,8 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
-%define subversion rc1
-Release:     rc1_3%{?dist}
+%define subversion rc2
+Release:     rc2%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}-%{subversion}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -15,21 +15,7 @@ Source8:     mdadm_event.conf
 Source9:     mdcheck
 Source10:    mdadm_env.sh
 
-Patch001:    0001-imsm-change-wrong-size-verification.patch
-Patch002:    0002-Fix-some-building-errors.patch
-Patch003:    0003-Prevent-user-from-using-stop-with-ambiguous-args.patch
-Patch004:    0004-imsm-add-generic-method-to-resolve-device-links.patch
-Patch005:    0005-imsm-add-devpath_to_char-method.patch
-Patch006:    0006-imsm-Limit-support-to-the-lowest-namespace.patch
-Patch007:    0007-Manage-Call-validate_geometry-when-adding-drive-to-e.patch
-Patch008:    0008-mdadm-super1-It-needs-to-specify-int32-for-bitmap_of.patch
-Patch009:    0009-Use-dev_open-in-validate-geometry-container.patch
-Patch010:    0010-imsm-correct-offset-for-4k-disks-in-examine-output.patch
-Patch011:    0011-Remove-Spare-drives-line-from-details-for-external-m.patch
-Patch012:    0012-Don-t-associate-spares-with-other-arrays-during-RAID.patch
-Patch013:    0013-mdadm-Fix-building-errors.patch
-Patch014:    0014-imsm-Fix-possible-memory-leaks-and-refactor-freeing-.patch
-Patch015:    0015-Add-error-handling-for-chunk-size-in-RAID1.patch
+Patch000:    disable-Werror.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -60,21 +46,7 @@ file can be used to help with some common tasks.
 %prep
 %setup -q -n %{name}-%{version}_%{subversion}
 
-%patch001 -p1 -b .0001
-%patch002 -p1 -b .0002
-%patch003 -p1 -b .0003
-%patch004 -p1 -b .0004
-%patch005 -p1 -b .0005
-%patch006 -p1 -b .0006
-%patch007 -p1 -b .0007
-%patch008 -p1 -b .0008
-%patch009 -p1 -b .0009
-%patch010 -p1 -b .0010
-%patch011 -p1 -b .0011
-%patch012 -p1 -b .0012
-%patch013 -p1 -b .0013
-%patch014 -p1 -b .0014
-%patch015 -p1 -b .0015
+%patch000 -p1 -b .disable
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -146,6 +118,14 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Aug 05 2021 Xiao Ni <xni@redhat.com> - 4.2-rc2
+- Update to 4.2-rc2
+- Resolves rhbz#1989844
+
+* Fri Jul 23 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-4
+- Fix gating test failure
+- Resolves rhbz#1984335
+
 * Tue Jul 20 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-3
 - Fix super1.0 offset problem and super imsm bugs
 - Resolves rhbz#1966712 and rhbz#1975449
