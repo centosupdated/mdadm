@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     15%{?dist}
+Release:     16%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -122,6 +122,7 @@ Patch105:    0105-Make-target-to-install-binaries-only.patch
 Patch106:    0106-udev-start-grow-service-automatically.patch
 Patch107:    0107-Incremental-Remove-redundant-spare-movement-logic.patch
 Patch108:    0108-Dump-get-stat-from-a-wrong-metadata-file-when-restor.patch
+Patch109:    0109-It-should-be-FAILED-when-raid-has-not-enough-active-.patch
 
 # RHEL customization patches
 Patch200:     mdadm-3.3-udev.patch
@@ -260,6 +261,7 @@ file can be used to help with some common tasks.
 %patch106 -p1 -b .0106
 %patch107 -p1 -b .0107
 %patch108 -p1 -b .0108
+%patch109 -p1 -b .0109
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -331,6 +333,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Jun 10 2021 Xiao Ni <xni@redhat.com> - 4.1.16
+- Change the status to FAILED when raid has not enough active disks
+- Resolves rhbz#1965414
+
 * Mon Jan 11 2021 Xiao Ni <xni@redhat.com> - 4.1.15
 - Update to latest upstream
 - Resolves rhbz#1838005
