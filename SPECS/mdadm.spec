@@ -1,8 +1,9 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
-Version:     4.1
-Release:     15%{?dist}
-Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
+Version:     4.2
+%define subversion rc2
+Release:     rc2%{?dist}
+Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}-%{subversion}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
 Source3:     mdadm.rules
@@ -14,118 +15,11 @@ Source8:     mdadm_event.conf
 Source9:     mdcheck
 Source10:    mdadm_env.sh
 
-Patch1:      0001-Assemble-keep-MD_DISK_FAILFAST-and-MD_DISK_WRITEMOST.patch
-Patch2:      0002-Document-PART-POLICY-lines.patch
-Patch3:      0003-policy-support-devices-with-multiple-paths.patch
-Patch4:      0004-mdcheck-add-systemd-unit-files-to-run-mdcheck.patch
-Patch5:      0005-Monitor-add-system-timer-to-run-oneshot-periodically.patch
-Patch6:      0006-imsm-update-metadata-correctly-while-raid10-double-d.patch
-Patch7:      0007-Assemble-mask-FAILFAST-and-WRITEMOSTLY-flags-when-fi.patch
-Patch8:      0008-Grow-avoid-overflow-in-compute_backup_blocks.patch
-Patch9:      0009-Grow-report-correct-new-chunk-size.patch
-Patch10:     0010-policy.c-prevent-NULL-pointer-referencing.patch
-Patch11:     0011-policy.c-Fix-for-compiler-error.patch
-Patch12:     0012-imsm-finish-recovery-when-drive-with-rebuild-fails.patch
-Patch13:     0013-imsm-fix-reshape-for-2TB-drives.patch
-Patch14:     0014-Fix-spelling-typos.patch
-Patch15:     0015-Detail.c-do-not-skip-first-character-when-calling-xs.patch
-Patch16:     0016-Fix-reshape-for-decreasing-data-offset.patch
-Patch17:     0017-mdadm-tests-add-one-test-case-for-failfast-of-raid1.patch
-Patch18:     0018-mdmon-don-t-attempt-to-manage-new-arrays-when-termin.patch
-Patch19:     0019-mdmon-wait-for-previous-mdmon-to-exit-during-takeove.patch
-Patch20:     0020-Assemble-Fix-starting-array-with-initial-reshape-che.patch
-Patch21:     0021-add-missing-units-to-examine.patch
-Patch22:     0022-imsm-fix-spare-activation-for-old-matrix-arrays.patch
-Patch23:     0023-Create-Block-rounding-size-to-max.patch
-Patch24:     0024-udev-Add-udev-rules-to-create-by-partuuid-for-md-dev.patch
-Patch25:     0025-mdmon-fix-wrong-array-state-when-disk-fails-during-m.patch
-Patch26:     0026-Enable-probe_roms-to-scan-more-than-6-roms.patch
-Patch27:     0027-super-intel-Fix-issue-with-abs-being-irrelevant.patch
-Patch28:     0028-mdadm.h-Introduced-unaligned-get-put-_unaligned-16-3.patch
-Patch29:     0029-super-intel-Use-put_unaligned-in-split_ull.patch
-Patch30:     0030-mdadm-load-default-sysfs-attributes-after-assemblati.patch
-Patch31:     0031-mdadm.h-include-sysmacros.h-unconditionally.patch
-Patch32:     0032-mdadm-add-no-devices-to-avoid-component-devices-deta.patch
-Patch33:     0033-udev-add-no-devices-option-for-calling-mdadm-detail.patch
-Patch34:     0034-imsm-close-removed-drive-fd.patch
-Patch35:     0035-mdadm-check-value-returned-by-snprintf-against-error.patch
-Patch36:     0036-mdadm-Introduce-new-array-state-broken-for-raid0-lin.patch
-Patch37:     0037-mdadm-force-a-uuid-swap-on-big-endian.patch
-Patch38:     0038-mdadm-md.4-add-the-descriptions-for-bitmap-sysfs-nod.patch
-Patch39:     0039-Init-devlist-as-an-array.patch
-Patch40:     0040-Don-t-need-to-check-recovery-after-re-add-when-no-I-.patch
-Patch41:     0041-udev-allow-for-udev-attribute-reading-bug.patch
-Patch42:     0042-imsm-save-current_vol-number.patch
-Patch43:     0043-imsm-allow-to-specify-second-volume-size.patch
-Patch44:     0044-mdcheck-when-mdcheck_start-is-enabled-enable-mdcheck.patch
-Patch45:     0045-mdcheck-use-to-pass-variable-to-mdcheck.patch
-Patch46:     0046-SUSE-mdadm_env.sh-handle-MDADM_CHECK_DURATION.patch
-Patch47:     0047-super-intel-don-t-mark-structs-packed-unnecessarily.patch
-Patch48:     0048-mdcheck-service-can-t-start-succesfully-because-of-s.patch
-Patch49:     0049-Remove-last-traces-of-HOT_ADD_DISK.patch
-Patch50:     0050-Fix-up-a-few-formatting-issues.patch
-Patch51:     0051-Remove-unused-code.patch
-Patch52:     0052-imsm-return-correct-uuid-for-volume-in-detail.patch
-Patch53:     0053-imsm-Change-the-way-of-printing-nvme-drives-in-detai.patch
-Patch54:     0054-Create-add-support-for-RAID0-layouts.patch
-Patch55:     0055-Assemble-add-support-for-RAID0-layouts.patch
-Patch56:     0056-Respect-CROSS_COMPILE-when-CC-is-the-default.patch
-Patch57:     0057-Change-warning-message.patch
-Patch58:     0058-Manage-Remove-the-legacy-code-for-md-driver-prior-to.patch
-Patch59:     0059-imsm-Update-grow-manual.patch
-Patch60:     0060-Add-support-for-Tebibytes.patch
-Patch61:     0061-imsm-fill-working_disks-according-to-metadata.patch
-Patch62:     0062-mdadm.8-add-note-information-for-raid0-growing-opera.patch
-Patch63:     0063-Remove-the-legacy-whitespace.patch
-Patch64:     0064-imsm-pass-subarray-id-to-kill_subarray-function.patch
-Patch65:     0065-imsm-Remove-dump-restore-implementation.patch
-Patch66:     0066-imsm-Correct-minimal-device-size.patch
-Patch67:     0067-Detail-show-correct-bitmap-info-for-cluster-raid-dev.patch
-Patch68:     0068-imsm-support-the-Array-Creation-Time-field-in-metada.patch
-Patch69:     0069-imsm-show-Subarray-and-Volume-ID-in-examine-output.patch
-Patch70:     0070-udev-Ignore-change-event-for-imsm.patch
-Patch71:     0071-Monitor-improve-check_one_sharer-for-checking-duplic.patch
-Patch72:     0072-Detail-adding-sync-status-for-cluster-device.patch
-Patch73:     0073-Manage-imsm-Write-metadata-before-add.patch
-Patch74:     0074-Assemble-print-error-message-if-mdadm-fails-assembli.patch
-Patch75:     0075-clean-up-meaning-of-small-typo.patch
-Patch76:     0076-Assemble.c-respect-force-flag.patch
-Patch77:     0077-mdcheck-Log-when-done.patch
-Patch78:     0078-Makefile-add-EXTRAVERSION-support.patch
-Patch79:     0079-uuid.c-split-uuid-stuffs-from-util.c.patch
-Patch80:     0080-Include-count-for-0-character-when-using-strncpy-to-.patch
-Patch81:     0081-restripe-fix-ignoring-return-value-of-read-and-lseek.patch
-Patch82:     0082-Block-overwriting-existing-links-while-manual-assemb.patch
-Patch83:     0083-Detect-too-small-device-error-rather-than-underflow-.patch
-Patch84:     0084-Use-more-secure-HTTPS-URLs.patch
-Patch85:     0085-Update-link-to-Intel-page-for-IMSM.patch
-Patch86:     0086-mdadm-Grow-prevent-md-s-fd-from-being-occupied-durin.patch
-Patch87:     0087-Specify-nodes-number-when-updating-cluster-nodes.patch
-Patch88:     0088-mdadm-md.4-update-path-to-in-kernel-tree-documentati.patch
-Patch89:     0089-manual-update-examine-badblocks.patch
-Patch90:     0090-Detail-show-correct-raid-level-when-the-array-is-ina.patch
-Patch91:     0091-Don-t-create-bitmap-for-raid5-with-journal-disk.patch
-Patch92:     0092-Monitor-refresh-mdstat-fd-after-select.patch
-Patch93:     0093-Monitor-stop-notifing-about-containers.patch
-Patch94:     0094-mdmonitor-set-small-delay-once.patch
-Patch95:     0095-Check-if-other-Monitor-instance-running-before-fork.patch
-Patch96:     0096-Super1-allow-RAID0-layout-setting-to-be-removed.patch
-Patch97:     0097-Detail-fix-segfault-during-IMSM-raid-creation.patch
-Patch98:     0098-Create.c-close-mdfd-and-generate-uevent.patch
-Patch99:     0099-imsm-update-num_data_stripes-according-to-dev_size.patch
-Patch100:    0100-imsm-remove-redundant-calls-to-imsm_get_map.patch
-Patch101:    0101-Monitor-don-t-use-default-modes-when-creating-a-file.patch
-Patch102:    0102-imsm-limit-support-to-first-NVMe-namespace.patch
-Patch103:    0103-mdadm-Unify-forks-behaviour.patch
-Patch104:    0104-mdadm-Detail-show-correct-state-for-clustered-array.patch
-Patch105:    0105-Make-target-to-install-binaries-only.patch
-Patch106:    0106-udev-start-grow-service-automatically.patch
-Patch107:    0107-Incremental-Remove-redundant-spare-movement-logic.patch
-Patch108:    0108-Dump-get-stat-from-a-wrong-metadata-file-when-restor.patch
+Patch000:    disable-Werror.patch
 
 # RHEL customization patches
-Patch200:     mdadm-3.3-udev.patch
-Patch201:     mdadm-2.5.2-static.patch
+Patch200:    mdadm-3.3-udev.patch
+Patch201:    mdadm-2.5.2-static.patch
 
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
@@ -135,7 +29,7 @@ Obsoletes:   mdctl,raidtools
 Obsoletes:   mdadm-sysvinit
 Conflicts:   dracut < 034-1
 Requires(post): systemd-units chkconfig coreutils
-BuildRequires: systemd-units binutils-devel
+BuildRequires: systemd-units binutils-devel systemd-devel
 Requires(preun): systemd-units
 Requires(postun): systemd-units coreutils
 Requires: libreport-filesystem
@@ -150,116 +44,9 @@ almost all functions without a configuration file, though a configuration
 file can be used to help with some common tasks.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{version}_%{subversion}
 
-%patch1 -p1 -b .0001
-%patch2 -p1 -b .0002
-%patch3 -p1 -b .0003
-%patch4 -p1 -b .0004
-%patch5 -p1 -b .0005
-%patch6 -p1 -b .0006
-%patch7 -p1 -b .0007
-%patch8 -p1 -b .0008
-%patch9 -p1 -b .0009
-%patch10 -p1 -b .0010
-%patch11 -p1 -b .0011
-%patch12 -p1 -b .0012
-%patch13 -p1 -b .0013
-%patch14 -p1 -b .0014
-%patch15 -p1 -b .0015
-%patch16 -p1 -b .0016
-%patch17 -p1 -b .0017
-%patch18 -p1 -b .0018
-%patch19 -p1 -b .0019
-%patch20 -p1 -b .0020
-%patch21 -p1 -b .0021
-%patch22 -p1 -b .0022
-%patch23 -p1 -b .0023
-%patch24 -p1 -b .0024
-%patch25 -p1 -b .0025
-%patch26 -p1 -b .0026
-%patch27 -p1 -b .0027
-%patch28 -p1 -b .0028
-%patch29 -p1 -b .0029
-%patch30 -p1 -b .0030
-%patch31 -p1 -b .0031
-%patch32 -p1 -b .0032
-%patch33 -p1 -b .0033
-%patch34 -p1 -b .0034
-%patch35 -p1 -b .0035
-%patch36 -p1 -b .0036
-%patch37 -p1 -b .0037
-%patch38 -p1 -b .0038
-%patch39 -p1 -b .0039
-%patch40 -p1 -b .0040
-%patch41 -p1 -b .0041
-%patch42 -p1 -b .0042
-%patch43 -p1 -b .0043
-%patch44 -p1 -b .0044
-%patch45 -p1 -b .0045
-%patch46 -p1 -b .0046
-%patch47 -p1 -b .0047
-%patch48 -p1 -b .0048
-%patch49 -p1 -b .0049
-%patch50 -p1 -b .0050
-%patch51 -p1 -b .0051
-%patch52 -p1 -b .0052
-%patch53 -p1 -b .0053
-%patch54 -p1 -b .0054
-%patch55 -p1 -b .0055
-%patch56 -p1 -b .0056
-%patch57 -p1 -b .0057
-%patch58 -p1 -b .0058
-%patch59 -p1 -b .0059
-%patch60 -p1 -b .0060
-%patch61 -p1 -b .0061
-%patch62 -p1 -b .0062
-%patch63 -p1 -b .0063
-%patch64 -p1 -b .0064
-%patch65 -p1 -b .0065
-%patch66 -p1 -b .0066
-%patch67 -p1 -b .0067
-%patch68 -p1 -b .0068
-%patch69 -p1 -b .0069
-%patch70 -p1 -b .0070
-%patch71 -p1 -b .0071
-%patch72 -p1 -b .0072
-%patch73 -p1 -b .0073
-%patch74 -p1 -b .0074
-%patch75 -p1 -b .0075
-%patch76 -p1 -b .0076
-%patch77 -p1 -b .0077
-%patch78 -p1 -b .0078
-%patch79 -p1 -b .0079
-%patch80 -p1 -b .0080
-%patch81 -p1 -b .0081
-%patch82 -p1 -b .0082
-%patch83 -p1 -b .0083
-%patch84 -p1 -b .0084
-%patch85 -p1 -b .0085
-%patch86 -p1 -b .0086
-%patch87 -p1 -b .0087
-%patch88 -p1 -b .0088
-%patch89 -p1 -b .0089
-%patch90 -p1 -b .0090
-%patch91 -p1 -b .0091
-%patch92 -p1 -b .0092
-%patch93 -p1 -b .0093
-%patch94 -p1 -b .0094
-%patch95 -p1 -b .0095
-%patch96 -p1 -b .0096
-%patch97 -p1 -b .0097
-%patch98 -p1 -b .0098
-%patch99 -p1 -b .0099
-%patch100 -p1 -b .0100
-%patch101 -p1 -b .0101
-%patch102 -p1 -b .0102
-%patch103 -p1 -b .0103
-%patch104 -p1 -b .0104
-%patch105 -p1 -b .0105
-%patch106 -p1 -b .0106
-%patch107 -p1 -b .0107
-%patch108 -p1 -b .0108
+%patch000 -p1 -b .disable
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -331,6 +118,26 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Aug 05 2021 Xiao Ni <xni@redhat.com> - 4.2-rc2
+- Update to 4.2-rc2
+- Resolves rhbz#1989844
+
+* Fri Jul 23 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-4
+- Fix gating test failure
+- Resolves rhbz#1984335
+
+* Tue Jul 20 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-3
+- Fix super1.0 offset problem and super imsm bugs
+- Resolves rhbz#1966712 and rhbz#1975449
+
+* Thu Jun 10 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-2
+- Fix udev rule syntax error
+- Resolves rhbz#1945780
+
+* Fri May 07 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1
+- Update to upstream 4.2-rc1
+- Resovles rhbz#1920384
+
 * Mon Jan 11 2021 Xiao Ni <xni@redhat.com> - 4.1.15
 - Update to latest upstream
 - Resolves rhbz#1838005
