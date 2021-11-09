@@ -2,7 +2,7 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 %define subversion rc1
-Release:     rc1_1%{?dist}
+Release:     rc1_2%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}-%{subversion}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -119,6 +119,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Jun 10 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-2
+- Fix udev rule syntax error
+- Resolves rhbz#1945780
+
 * Fri May 07 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1
 - Update to upstream 4.2-rc1
 - Resovles rhbz#1920384
