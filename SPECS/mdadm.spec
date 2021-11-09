@@ -1,8 +1,8 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
-%define subversion rc1
-Release:     rc1_2%{?dist}
+%define subversion rc2
+Release:     rc2%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}-%{subversion}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -15,8 +15,7 @@ Source8:     mdadm_event.conf
 Source9:     mdcheck
 Source10:    mdadm_env.sh
 
-Patch001:    0001-Fix-some-building-errors.patch
-Patch002:    0002-Prevent-user-from-using-stop-with-ambiguous-args.patch
+Patch000:    disable-Werror.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -47,8 +46,8 @@ file can be used to help with some common tasks.
 %prep
 %setup -q -n %{name}-%{version}_%{subversion}
 
-%patch001 -p1 -b .0001
-%patch002 -p1 -b .0002
+%patch000 -p1 -b .disable
+
 # RHEL customization patches
 %patch200 -p1 -b .udev
 %patch201 -p1 -b .static
@@ -119,6 +118,18 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Aug 05 2021 Xiao Ni <xni@redhat.com> - 4.2-rc2
+- Update to 4.2-rc2
+- Resolves rhbz#1989844
+
+* Fri Jul 23 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-4
+- Fix gating test failure
+- Resolves rhbz#1984335
+
+* Tue Jul 20 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-3
+- Fix super1.0 offset problem and super imsm bugs
+- Resolves rhbz#1966712 and rhbz#1975449
+
 * Thu Jun 10 2021 Xiao Ni <xni@redhat.com> - 4.2-rc1-2
 - Fix udev rule syntax error
 - Resolves rhbz#1945780
