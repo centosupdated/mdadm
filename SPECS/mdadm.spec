@@ -1,7 +1,7 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.1
-Release:     8%{?dist}
+Release:     9%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
@@ -82,6 +82,7 @@ Patch68:     0068-Monitor-improve-check_one_sharer-for-checking-duplic.patch
 Patch69:     0069-Detail-adding-sync-status-for-cluster-device.patch
 Patch70:     0070-Manage-imsm-Write-metadata-before-add.patch
 Patch71:     0071-Assemble-print-error-message-if-mdadm-fails-assembli.patch
+Patch72:     0072-Incremental-Remove-redundant-spare-movement-logic.patch
 
 # RHEL customization patches
 Patch193:    check-starttimer.patch
@@ -186,6 +187,7 @@ file can be used to help with some common tasks.
 %patch69 -p1 -b  .0069
 %patch70 -p1 -b  .0070
 %patch71 -p1 -b  .0071
+%patch72 -p1 -b  .0072
 
 # RHEL customization patches
 %patch193 -p1 -b .starttimer
@@ -260,6 +262,10 @@ rm -rf %{buildroot}
 /usr/share/mdadm/mdcheck
 
 %changelog
+* Mon Nov 08 2021 Xiao Ni <xni@redhat.com> - 4.1.9
+- imsm: After reboot put spare devices into right container.
+- Resolves rhbz#2005306
+
 * Fri Sep 24 2021 Xiao Ni <xni@redhat.com> - 4.1.8
 - mdcheck start timer starts failure
 - Resolves rhbz#1830736
