@@ -2,7 +2,7 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 1
+%define extraversion 2
 Release:     %{extraversion}%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
@@ -17,6 +17,7 @@ Source9:     mdcheck
 Source10:    mdadm_env.sh
 
 Patch000:    disable-Werror.patch
+Patch001:    0001-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -48,6 +49,7 @@ file can be used to help with some common tasks.
 %setup -q -n %{name}-%{version}%{?subversion:_%{subversion}}
 
 %patch000 -p1 -b .disable
+%patch001 -p1 -b .0001
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -119,6 +121,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Feb 24 2022 Xiao Ni <xni@redhat.com> - 4.2-2
+- mdadm re-add fault/removed disk failed
+- Resolves rhbz#2046323
+
 * Fri Feb 18 2022 Xiao Ni <xni@redhat.com> - 4.2
 - Update to 4.2
 - Resolves rhbz#2034809
