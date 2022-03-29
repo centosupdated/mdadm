@@ -1,9 +1,10 @@
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
-%define subversion rc2
-Release:     rc2%{?dist}
-Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}-%{subversion}.tar.xz
+# extraversion is used to define rhel internal version
+%define extraversion 2
+Release:     %{extraversion}%{?dist}
+Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
 Source3:     mdadm.rules
@@ -16,6 +17,7 @@ Source9:     mdcheck
 Source10:    mdadm_env.sh
 
 Patch000:    disable-Werror.patch
+Patch001:    0001-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -44,16 +46,17 @@ almost all functions without a configuration file, though a configuration
 file can be used to help with some common tasks.
 
 %prep
-%setup -q -n %{name}-%{version}_%{subversion}
+%setup -q -n %{name}-%{version}%{?subversion:_%{subversion}}
 
 %patch000 -p1 -b .disable
+%patch001 -p1 -b .0001
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
 %patch201 -p1 -b .static
 
 %build
-make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" mdadm mdmon
+make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" EXTRAVERSION="%{extraversion}" mdadm mdmon
 
 %install
 rm -rf %{buildroot}
@@ -118,6 +121,18 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Feb 24 2022 Xiao Ni <xni@redhat.com> - 4.2-2
+- mdadm re-add fault/removed disk failed
+- Resolves rhbz#2046323
+
+* Fri Feb 18 2022 Xiao Ni <xni@redhat.com> - 4.2
+- Update to 4.2
+- Resolves rhbz#2034809
+
+* Mon Nov 08 2021 Xiao Ni <xni@redhat.com> - 4.2-rc3
+- Update to 4.2-rc3
+- Resolves rhbz#1983019, rhbz#1995582, rhbz#1972032, rhbz#1885665
+
 * Thu Aug 05 2021 Xiao Ni <xni@redhat.com> - 4.2-rc2
 - Update to 4.2-rc2
 - Resolves rhbz#1989844
