@@ -1,10 +1,8 @@
 Name:        mdadm
 Version:     4.2
-Release:     1%{?dist}
-# If Release is not same with subversion, please define extraversion
-# For example, release is rc3-1, subversion is rc3.
-# extraversion should be rc3-1. This is used in Readme.c
-%define extraversion 1
+# extraversion is used to define rhel internal version
+%define extraversion 2
+Release:     %{extraversion}%{?dist}
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
@@ -21,6 +19,7 @@ Source8:     raid-check.service
 
 # Build without -Werror.
 Patch00:    disable-Werror.patch
+Patch01:    0001-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
 
 # Fedora customization patches
 Patch97:    mdadm-3.3-udev.patch
@@ -94,6 +93,10 @@ install -m644 %{SOURCE6} %{buildroot}/etc/libreport/events.d
 /etc/libreport/events.d/*
 
 %changelog
+* Thu Feb 24 2022 Xiao Ni <xni@redhat.com> - 4.2-2
+- mdadm re-add fault/removed disk failed
+- Resolves rhbz#2047567
+
 * Fri Dec 31 2021 Xiao Ni <xni@redhat.com> - 4.2
 - Update to upstream 4.2
 - Resolves rhbz#2026723, rhbz#2026532, rhbz#1995587
