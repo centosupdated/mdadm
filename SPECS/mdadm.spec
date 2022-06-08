@@ -2,7 +2,7 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 2
+%define extraversion 3
 Release:     %{extraversion}%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
@@ -17,7 +17,19 @@ Source9:     mdcheck
 Source10:    mdadm_env.sh
 
 Patch000:    disable-Werror.patch
-Patch001:    0001-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
+Patch001:    Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
+Patch002:    0001-Unify-error-message.patch
+Patch003:    0002-mdadm-Fix-double-free.patch
+Patch004:    0003-Grow_reshape-Add-r0-grow-size-error-message-and-upda.patch
+Patch005:    0004-udev-adapt-rules-to-systemd-v247.patch
+Patch006:    0005-Replace-error-prone-signal-with-sigaction.patch
+Patch007:    0006-mdadm-Respect-config-file-location-in-man.patch
+Patch008:    0007-mdadm-Update-ReadMe.patch
+Patch009:    0008-mdadm-Update-config-man-regarding-default-files-and-.patch
+Patch010:    0009-mdadm-Update-config-manual.patch
+Patch011:    0010-Create-Build-use-default_layout.patch
+Patch012:    0011-mdadm-add-map_num_s.patch
+Patch013:    0012-mdadm-systemd-remove-KillMode-none-from-service-file.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -49,7 +61,19 @@ file can be used to help with some common tasks.
 %setup -q -n %{name}-%{version}%{?subversion:_%{subversion}}
 
 %patch000 -p1 -b .disable
-%patch001 -p1 -b .0001
+%patch001 -p1 -b .Revert
+%patch002 -p1 -b .0001
+%patch003 -p1 -b .0002
+%patch004 -p1 -b .0003
+%patch005 -p1 -b .0004
+%patch006 -p1 -b .0005
+%patch007 -p1 -b .0006
+%patch008 -p1 -b .0007
+%patch009 -p1 -b .0008
+%patch010 -p1 -b .0009
+%patch011 -p1 -b .0010
+%patch012 -p1 -b .0011
+%patch013 -p1 -b .0012
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -121,6 +145,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Mon May 30 2022 Xiao Ni <xni@redhat.com> - 4.2-3
+- Update mdadm to latest upstream
+- Resolves rhbz#2052563, rhbz#1991596
+
 * Thu Feb 24 2022 Xiao Ni <xni@redhat.com> - 4.2-2
 - mdadm re-add fault/removed disk failed
 - Resolves rhbz#2046323
