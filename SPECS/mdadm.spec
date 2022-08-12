@@ -2,7 +2,7 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 3
+%define extraversion 4
 Release:     %{extraversion}%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
@@ -29,7 +29,6 @@ Patch009:    0008-mdadm-Update-config-man-regarding-default-files-and-.patch
 Patch010:    0009-mdadm-Update-config-manual.patch
 Patch011:    0010-Create-Build-use-default_layout.patch
 Patch012:    0011-mdadm-add-map_num_s.patch
-Patch013:    0012-mdadm-systemd-remove-KillMode-none-from-service-file.patch
 
 # RHEL customization patches
 Patch200:    mdadm-3.3-udev.patch
@@ -73,7 +72,6 @@ file can be used to help with some common tasks.
 %patch010 -p1 -b .0009
 %patch011 -p1 -b .0010
 %patch012 -p1 -b .0011
-%patch013 -p1 -b .0012
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -145,6 +143,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Sun Aug 07 2022 Xiao Ni <xni@redhat.com> - 4.2-4
+- Add KillMode=none to mdmon systemd service again
+- Resolves rhbz#2109397
+
 * Mon May 30 2022 Xiao Ni <xni@redhat.com> - 4.2-3
 - Update mdadm to latest upstream
 - Resolves rhbz#2052563, rhbz#1991596
