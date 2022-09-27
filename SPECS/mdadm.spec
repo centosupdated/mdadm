@@ -1,7 +1,7 @@
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 2
+%define extraversion 5
 Release:     %{extraversion}%{?dist}
 Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
@@ -19,7 +19,57 @@ Source8:     raid-check.service
 
 # Build without -Werror.
 Patch00:    disable-Werror.patch
-Patch01:    0001-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
+Patch01:    0001-Unify-error-message.patch
+Patch02:    0002-mdadm-Fix-double-free.patch
+Patch03:    0003-Grow_reshape-Add-r0-grow-size-error-message-and-upda.patch
+Patch04:    0004-udev-adapt-rules-to-systemd-v247.patch
+Patch05:    0005-Replace-error-prone-signal-with-sigaction.patch
+Patch06:    0006-mdadm-Respect-config-file-location-in-man.patch
+Patch07:    0007-mdadm-Update-ReadMe.patch
+Patch08:    0008-mdadm-Update-config-man-regarding-default-files-and-.patch
+Patch09:    0009-mdadm-Update-config-manual.patch
+Patch10:    0010-Create-Build-use-default_layout.patch
+Patch11:    0011-mdadm-add-map_num_s.patch
+Patch12:    0013-mdmon-Stop-parsing-duplicate-options.patch
+Patch13:    0014-Grow-block-n-on-external-volumes.patch
+Patch14:    0015-Incremental-Fix-possible-memory-and-resource-leaks.patch
+Patch15:    0016-Mdmonitor-Fix-segfault.patch
+Patch16:    0017-Mdmonitor-Improve-logging-method.patch
+Patch17:    0018-Fix-possible-NULL-ptr-dereferences-and-memory-leaks.patch
+Patch18:    0019-imsm-Remove-possibility-for-get_imsm_dev-to-return-N.patch
+Patch19:    0020-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
+Patch20:    0021-util-replace-ioctl-use-with-function.patch
+Patch21:    0022-mdadm-super1-restore-commit-45a87c2f31335-to-fix-clu.patch
+Patch22:    0023-imsm-introduce-get_disk_slot_in_dev.patch
+Patch23:    0024-imsm-use-same-slot-across-container.patch
+Patch24:    0025-imsm-block-changing-slots-during-creation.patch
+Patch25:    0026-mdadm-block-update-ppl-for-non-raid456-levels.patch
+Patch26:    0027-mdadm-Fix-array-size-mismatch-after-grow.patch
+Patch27:    0028-mdadm-Remove-dead-code-in-imsm_fix_size_mismatch.patch
+Patch28:    0029-Monitor-use-devname-as-char-array-instead-of-pointer.patch
+Patch29:    0030-Monitor-use-snprintf-to-fill-device-name.patch
+Patch30:    0031-Makefile-Don-t-build-static-build-with-everything-an.patch
+Patch31:    0032-DDF-Cleanup-validate_geometry_ddf_container.patch
+Patch32:    0033-DDF-Fix-NULL-pointer-dereference-in-validate_geometr.patch
+Patch33:    0034-mdadm-Grow-Fix-use-after-close-bug-by-closing-after-.patch
+Patch34:    0035-monitor-Avoid-segfault-when-calling-NULL-get_bad_blo.patch
+Patch35:    0036-mdadm-Fix-mdadm-r-remove-option-regression.patch
+Patch36:    0037-mdadm-Fix-optional-write-behind-parameter.patch
+Patch37:    0038-tests-00raid0-add-a-test-that-validates-raid0-with-l.patch
+Patch38:    0039-tests-fix-raid0-tests-for-0.90-metadata.patch
+Patch39:    0040-tests-04update-metadata-avoid-passing-chunk-size-to-.patch
+Patch40:    0041-tests-02lineargrow-clear-the-superblock-at-every-ite.patch
+Patch41:    0042-mdadm-test-Add-a-mode-to-repeat-specified-tests.patch
+Patch42:    0043-mdadm-test-Mark-and-ignore-broken-test-failures.patch
+Patch43:    0044-tests-Add-broken-files-for-all-broken-tests.patch
+Patch44:    0045-mdadm-Replace-obsolete-usleep-with-nanosleep.patch
+Patch45:    0046-tests-00readonly-Run-udevadm-settle-before-setting-r.patch
+Patch46:    0047-tests-add-test-for-names.patch
+Patch47:    0048-mdadm-remove-symlink-option.patch
+Patch48:    0049-mdadm-move-data_offset-to-struct-shape.patch
+Patch49:    0050-mdadm-Don-t-open-md-device-for-CREATE-and-ASSEMBLE.patch
+Patch50:    0051-Grow-Split-Grow_reshape-into-helper-function.patch
+Patch51:    0052-Assemble-check-if-device-is-container-before-schedul.patch
 
 # Fedora customization patches
 Patch97:    mdadm-3.3-udev.patch
@@ -93,6 +143,18 @@ install -m644 %{SOURCE6} %{buildroot}/etc/libreport/events.d
 /etc/libreport/events.d/*
 
 %changelog
+* Thu Aug 25 2022 Xiao Ni <xni@redhat.com> - 4.2-5
+- Update to latest upstream
+- Resolves rhbz#2092330
+
+* Wed Aug 10 2022 Xiao Ni <xni@redhat.com> - 4.2-4
+- Add Killmode=none for mdmon systemd service again
+- Resolves rhbz#2109042
+
+* Mon May 30 2022 Xiao Ni <xni@redhat.com> - 4.2-3
+- Update mdadm to latest upstream
+- Resolves rhbz#2052029, rhbz#1974184
+
 * Thu Feb 24 2022 Xiao Ni <xni@redhat.com> - 4.2-2
 - mdadm re-add fault/removed disk failed
 - Resolves rhbz#2047567
