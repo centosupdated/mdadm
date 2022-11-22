@@ -2,76 +2,87 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 5
+%define extraversion 6
 Release:     %{extraversion}%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
 Source2:     raid-check
-Source3:     mdadm.rules
-Source4:     mdadm-raid-check-sysconfig
-Source5:     mdadm-cron
-Source6:     mdmonitor.service
-Source7:     mdadm.conf
-Source8:     mdadm_event.conf
-Source9:     mdcheck
-Source10:    mdadm_env.sh
+Source3:     mdadm-raid-check-sysconfig
+Source4:     mdadm-cron
+Source5:     mdmonitor.service
+Source6:     mdadm.conf
+Source7:     mdadm_event.conf
+Source8:     mdcheck
+Source9:     mdadm_env.sh
 
-Patch000:    disable-Werror.patch
-Patch001:    0001-Unify-error-message.patch
-Patch002:    0002-mdadm-Fix-double-free.patch
-Patch003:    0003-Grow_reshape-Add-r0-grow-size-error-message-and-upda.patch
-Patch004:    0004-udev-adapt-rules-to-systemd-v247.patch
-Patch005:    0005-Replace-error-prone-signal-with-sigaction.patch
-Patch006:    0006-mdadm-Respect-config-file-location-in-man.patch
-Patch007:    0007-mdadm-Update-ReadMe.patch
-Patch008:    0008-mdadm-Update-config-man-regarding-default-files-and-.patch
-Patch009:    0009-mdadm-Update-config-manual.patch
-Patch010:    0010-Create-Build-use-default_layout.patch
-Patch011:    0011-mdadm-add-map_num_s.patch
-Patch012:    0013-mdmon-Stop-parsing-duplicate-options.patch
-Patch013:    0014-Grow-block-n-on-external-volumes.patch
-Patch014:    0015-Incremental-Fix-possible-memory-and-resource-leaks.patch
-Patch015:    0016-Mdmonitor-Fix-segfault.patch
-Patch016:    0017-Mdmonitor-Improve-logging-method.patch
-Patch017:    0018-Fix-possible-NULL-ptr-dereferences-and-memory-leaks.patch
-Patch018:    0019-imsm-Remove-possibility-for-get_imsm_dev-to-return-N.patch
-Patch019:    0020-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
-Patch020:    0021-util-replace-ioctl-use-with-function.patch
-Patch021:    0022-mdadm-super1-restore-commit-45a87c2f31335-to-fix-clu.patch
-Patch022:    0023-imsm-introduce-get_disk_slot_in_dev.patch
-Patch023:    0024-imsm-use-same-slot-across-container.patch
-Patch024:    0025-imsm-block-changing-slots-during-creation.patch
-Patch025:    0026-mdadm-block-update-ppl-for-non-raid456-levels.patch
-Patch026:    0027-mdadm-Fix-array-size-mismatch-after-grow.patch
-Patch027:    0028-mdadm-Remove-dead-code-in-imsm_fix_size_mismatch.patch
-Patch028:    0029-Monitor-use-devname-as-char-array-instead-of-pointer.patch
-Patch029:    0030-Monitor-use-snprintf-to-fill-device-name.patch
-Patch030:    0031-Makefile-Don-t-build-static-build-with-everything-an.patch
-Patch031:    0032-DDF-Cleanup-validate_geometry_ddf_container.patch
-Patch032:    0033-DDF-Fix-NULL-pointer-dereference-in-validate_geometr.patch
-Patch033:    0034-mdadm-Grow-Fix-use-after-close-bug-by-closing-after-.patch
-Patch034:    0035-monitor-Avoid-segfault-when-calling-NULL-get_bad_blo.patch
-Patch035:    0036-mdadm-Fix-mdadm-r-remove-option-regression.patch
-Patch036:    0037-mdadm-Fix-optional-write-behind-parameter.patch
-Patch037:    0038-tests-00raid0-add-a-test-that-validates-raid0-with-l.patch
-Patch038:    0039-tests-fix-raid0-tests-for-0.90-metadata.patch
-Patch039:    0040-tests-04update-metadata-avoid-passing-chunk-size-to-.patch
-Patch040:    0041-tests-02lineargrow-clear-the-superblock-at-every-ite.patch
-Patch041:    0042-mdadm-test-Add-a-mode-to-repeat-specified-tests.patch
-Patch042:    0043-mdadm-test-Mark-and-ignore-broken-test-failures.patch
-Patch043:    0044-tests-Add-broken-files-for-all-broken-tests.patch
-Patch044:    0045-mdadm-Replace-obsolete-usleep-with-nanosleep.patch
-Patch045:    0046-tests-00readonly-Run-udevadm-settle-before-setting-r.patch
-Patch046:    0047-tests-add-test-for-names.patch
-Patch047:    0048-mdadm-remove-symlink-option.patch
-Patch048:    0049-mdadm-move-data_offset-to-struct-shape.patch
-Patch049:    0050-mdadm-Don-t-open-md-device-for-CREATE-and-ASSEMBLE.patch
-Patch050:    0051-Grow-Split-Grow_reshape-into-helper-function.patch
-Patch051:    0052-Assemble-check-if-device-is-container-before-schedul.patch
+Patch000:    0001-Unify-error-message.patch
+Patch001:    0002-mdadm-Fix-double-free.patch
+Patch002:    0003-Grow_reshape-Add-r0-grow-size-error-message-and-upda.patch
+Patch003:    0004-udev-adapt-rules-to-systemd-v247.patch
+Patch004:    0005-Replace-error-prone-signal-with-sigaction.patch
+Patch005:    0006-mdadm-Respect-config-file-location-in-man.patch
+Patch006:    0007-mdadm-Update-ReadMe.patch
+Patch007:    0008-mdadm-Update-config-man-regarding-default-files-and-.patch
+Patch008:    0009-mdadm-Update-config-manual.patch
+Patch009:    0010-Create-Build-use-default_layout.patch
+Patch010:    0011-mdadm-add-map_num_s.patch
+# patch0012 is deleted because of needing KillMode=none
+Patch011:    0013-mdmon-Stop-parsing-duplicate-options.patch
+Patch012:    0014-Grow-block-n-on-external-volumes.patch
+Patch013:    0015-Incremental-Fix-possible-memory-and-resource-leaks.patch
+Patch014:    0016-Mdmonitor-Fix-segfault.patch
+Patch015:    0017-Mdmonitor-Improve-logging-method.patch
+Patch016:    0018-Fix-possible-NULL-ptr-dereferences-and-memory-leaks.patch
+Patch017:    0019-imsm-Remove-possibility-for-get_imsm_dev-to-return-N.patch
+Patch018:    0020-Revert-mdadm-fix-coredump-of-mdadm-monitor-r.patch
+Patch019:    0021-util-replace-ioctl-use-with-function.patch
+Patch020:    0022-mdadm-super1-restore-commit-45a87c2f31335-to-fix-clu.patch
+Patch021:    0023-imsm-introduce-get_disk_slot_in_dev.patch
+Patch022:    0024-imsm-use-same-slot-across-container.patch
+Patch023:    0025-imsm-block-changing-slots-during-creation.patch
+Patch024:    0026-mdadm-block-update-ppl-for-non-raid456-levels.patch
+Patch025:    0027-mdadm-Fix-array-size-mismatch-after-grow.patch
+Patch026:    0028-mdadm-Remove-dead-code-in-imsm_fix_size_mismatch.patch
+Patch027:    0029-Monitor-use-devname-as-char-array-instead-of-pointer.patch
+Patch028:    0030-Monitor-use-snprintf-to-fill-device-name.patch
+Patch029:    0031-Makefile-Don-t-build-static-build-with-everything-an.patch
+Patch030:    0032-DDF-Cleanup-validate_geometry_ddf_container.patch
+Patch031:    0033-DDF-Fix-NULL-pointer-dereference-in-validate_geometr.patch
+Patch032:    0034-mdadm-Grow-Fix-use-after-close-bug-by-closing-after-.patch
+Patch033:    0035-monitor-Avoid-segfault-when-calling-NULL-get_bad_blo.patch
+Patch034:    0036-mdadm-Fix-mdadm-r-remove-option-regression.patch
+Patch035:    0037-mdadm-Fix-optional-write-behind-parameter.patch
+Patch036:    0038-tests-00raid0-add-a-test-that-validates-raid0-with-l.patch
+Patch037:    0039-tests-fix-raid0-tests-for-0.90-metadata.patch
+Patch038:    0040-tests-04update-metadata-avoid-passing-chunk-size-to-.patch
+Patch039:    0041-tests-02lineargrow-clear-the-superblock-at-every-ite.patch
+Patch040:    0042-mdadm-test-Add-a-mode-to-repeat-specified-tests.patch
+Patch041:    0043-mdadm-test-Mark-and-ignore-broken-test-failures.patch
+Patch042:    0044-tests-Add-broken-files-for-all-broken-tests.patch
+Patch043:    0045-mdadm-Replace-obsolete-usleep-with-nanosleep.patch
+Patch044:    0046-tests-00readonly-Run-udevadm-settle-before-setting-r.patch
+Patch045:    0047-tests-add-test-for-names.patch
+Patch046:    0048-mdadm-remove-symlink-option.patch
+Patch047:    0049-mdadm-move-data_offset-to-struct-shape.patch
+Patch048:    0050-mdadm-Don-t-open-md-device-for-CREATE-and-ASSEMBLE.patch
+Patch049:    0051-Grow-Split-Grow_reshape-into-helper-function.patch
+Patch050:    0052-Assemble-check-if-device-is-container-before-schedul.patch
+Patch051:    0053-super1-report-truncated-device.patch
+Patch052:    0054-mdadm-Correct-typos-punctuation-and-grammar-in-man.patch
+Patch053:    0055-Manage-Block-unsafe-member-failing.patch
+Patch054:    0056-Monitor-Fix-statelist-memory-leaks.patch
+Patch055:    0057-mdadm-added-support-for-Intel-Alderlake-RST-on-VMD-p.patch
+Patch056:    0058-mdadm-Add-Documentation-entries-to-systemd-services.patch
+Patch057:    0059-ReadMe-fix-command-line-help.patch
+Patch058:    0060-mdadm-replace-container-level-checking-with-inline.patch
+Patch059:    0061-Mdmonitor-Omit-non-md-devices.patch
+Patch060:    0062-Create-goto-abort_locked-instead-of-return-1-in-erro.patch
+Patch061:    0063-Create-remove-safe_mode_delay-local-variable.patch
 
 # RHEL customization patches
-Patch200:    mdadm-3.3-udev.patch
+Patch200:    mdadm-udev.patch
 Patch201:    mdadm-2.5.2-static.patch
+Patch202:    disable-Werror.patch
 
 URL:         http://www.kernel.org/pub/linux/utils/raid/mdadm/
 License:     GPLv2+
@@ -98,62 +109,73 @@ file can be used to help with some common tasks.
 %prep
 %setup -q -n %{name}-%{version}%{?subversion:_%{subversion}}
 
-%patch000 -p1 -b .disable
-%patch001 -p1 -b .0001
-%patch002 -p1 -b .0002
-%patch003 -p1 -b .0003
-%patch004 -p1 -b .0004
-%patch005 -p1 -b .0005
-%patch006 -p1 -b .0006
-%patch007 -p1 -b .0007
-%patch008 -p1 -b .0008
-%patch009 -p1 -b .0009
-%patch010 -p1 -b .0010
-%patch011 -p1 -b .0011
-%patch012 -p1 -b .0013
-%patch013 -p1 -b .0014
-%patch014 -p1 -b .0015
-%patch015 -p1 -b .0016
-%patch016 -p1 -b .0017
-%patch017 -p1 -b .0018
-%patch018 -p1 -b .0019
-%patch019 -p1 -b .0020
-%patch020 -p1 -b .0021
-%patch021 -p1 -b .0022
-%patch022 -p1 -b .0023
-%patch023 -p1 -b .0024
-%patch024 -p1 -b .0025
-%patch025 -p1 -b .0026
-%patch026 -p1 -b .0027
-%patch027 -p1 -b .0028
-%patch028 -p1 -b .0029
-%patch029 -p1 -b .0030
-%patch030 -p1 -b .0031
-%patch031 -p1 -b .0032
-%patch032 -p1 -b .0033
-%patch033 -p1 -b .0034
-%patch034 -p1 -b .0035
-%patch035 -p1 -b .0036
-%patch036 -p1 -b .0037
-%patch037 -p1 -b .0038
-%patch038 -p1 -b .0039
-%patch039 -p1 -b .0040
-%patch040 -p1 -b .0041
-%patch041 -p1 -b .0042
-%patch042 -p1 -b .0043
-%patch043 -p1 -b .0044
-%patch044 -p1 -b .0045
-%patch045 -p1 -b .0046
-%patch046 -p1 -b .0047
-%patch047 -p1 -b .0048
-%patch048 -p1 -b .0049
-%patch049 -p1 -b .0050
-%patch050 -p1 -b .0051
-%patch051 -p1 -b .0052
+%patch000 -p1 -b .0001
+%patch001 -p1 -b .0002
+%patch002 -p1 -b .0003
+%patch003 -p1 -b .0004
+%patch004 -p1 -b .0005
+%patch005 -p1 -b .0006
+%patch006 -p1 -b .0007
+%patch007 -p1 -b .0008
+%patch008 -p1 -b .0009
+%patch009 -p1 -b .0010
+%patch010 -p1 -b .0011
+%patch011 -p1 -b .0013
+%patch012 -p1 -b .0014
+%patch013 -p1 -b .0015
+%patch014 -p1 -b .0016
+%patch015 -p1 -b .0017
+%patch016 -p1 -b .0018
+%patch017 -p1 -b .0019
+%patch018 -p1 -b .0020
+%patch019 -p1 -b .0021
+%patch020 -p1 -b .0022
+%patch021 -p1 -b .0023
+%patch022 -p1 -b .0024
+%patch023 -p1 -b .0025
+%patch024 -p1 -b .0026
+%patch025 -p1 -b .0027
+%patch026 -p1 -b .0028
+%patch027 -p1 -b .0029
+%patch028 -p1 -b .0030
+%patch029 -p1 -b .0031
+%patch030 -p1 -b .0032
+%patch031 -p1 -b .0033
+%patch032 -p1 -b .0034
+%patch033 -p1 -b .0035
+%patch034 -p1 -b .0036
+%patch035 -p1 -b .0037
+%patch036 -p1 -b .0038
+%patch037 -p1 -b .0039
+%patch038 -p1 -b .0040
+%patch039 -p1 -b .0041
+%patch040 -p1 -b .0042
+%patch041 -p1 -b .0043
+%patch042 -p1 -b .0044
+%patch043 -p1 -b .0045
+%patch044 -p1 -b .0046
+%patch045 -p1 -b .0047
+%patch046 -p1 -b .0048
+%patch047 -p1 -b .0049
+%patch048 -p1 -b .0050
+%patch049 -p1 -b .0051
+%patch050 -p1 -b .0052
+%patch051 -p1 -b .0053
+%patch052 -p1 -b .0054
+%patch053 -p1 -b .0055
+%patch054 -p1 -b .0056
+%patch055 -p1 -b .0057
+%patch056 -p1 -b .0058
+%patch057 -p1 -b .0059
+%patch058 -p1 -b .0060
+%patch059 -p1 -b .0061
+%patch060 -p1 -b .0062
+%patch061 -p1 -b .0063
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
 %patch201 -p1 -b .static
+%patch202 -p1 -b .disable
 
 %build
 make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR="%{_sysconfdir}" EXTRAVERSION="%{extraversion}" mdadm mdmon
@@ -162,28 +184,27 @@ make %{?_smp_mflags} CXFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" SYSCONFDIR
 rm -rf %{buildroot}
 make DESTDIR=%{buildroot} MANDIR=%{_mandir} BINDIR=%{_sbindir} SYSTEMD_DIR=%{_unitdir} install install-systemd
 install -Dp -m 755 %{SOURCE2} %{buildroot}%{_sbindir}/raid-check
-install -Dp -m 644 %{SOURCE3} %{buildroot}%{_udevrulesdir}/65-md-incremental.rules
-install -Dp -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/raid-check
-install -Dp -m 644 %{SOURCE5} %{buildroot}%{_sysconfdir}/cron.d/raid-check
+install -Dp -m 644 %{SOURCE3} %{buildroot}%{_sysconfdir}/sysconfig/raid-check
+install -Dp -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/cron.d/raid-check
 mkdir -p -m 710 %{buildroot}/var/run/mdadm
 mkdir -p -m 700 %{buildroot}/usr/share/mdadm
 mkdir -p -m 700 %{buildroot}/usr/lib/mdadm
-install -Dp -m 755 %{SOURCE9} %{buildroot}/usr/share/mdadm/mdcheck
-install -Dp -m 755 %{SOURCE10} %{buildroot}/usr/lib/mdadm/mdadm_env.sh
+install -Dp -m 755 %{SOURCE8} %{buildroot}/usr/share/mdadm/mdcheck
+install -Dp -m 755 %{SOURCE9} %{buildroot}/usr/lib/mdadm/mdadm_env.sh
 
 # systemd
 mkdir -p %{buildroot}%{_unitdir}
-install -m644 %{SOURCE6} %{buildroot}%{_unitdir}
+install -m644 %{SOURCE5} %{buildroot}%{_unitdir}
 
 # tmpfile
 mkdir -p %{buildroot}%{_tmpfilesdir}
-install -m 0644 %{SOURCE7} %{buildroot}%{_tmpfilesdir}/%{name}.conf
+install -m 0644 %{SOURCE6} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 mkdir -p %{buildroot}%{_localstatedir}/run/
 install -d -m 0710 %{buildroot}%{_localstatedir}/run/%{name}/
 
 # abrt
 mkdir -p %{buildroot}/etc/libreport/events.d
-install -m644 %{SOURCE8} %{buildroot}/etc/libreport/events.d
+install -m644 %{SOURCE7} %{buildroot}/etc/libreport/events.d
 
 %clean
 rm -rf %{buildroot}
@@ -221,6 +242,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Thu Sep 8 2022 Xiao Ni <xni@redhat.com> - 4.2-6
+- Keep udev rule close to upstream and update to latest upstream
+- Resolves rhbz#1991596, rhbz#2129088, rhbz#2107150
+
 * Thu Aug 25 2022 Xiao Ni <xni@redhat.com> - 4.2-5
 - Update mdadm to latest upstream
 - Resolves rhbz#2092326
