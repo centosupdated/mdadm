@@ -1,7 +1,7 @@
 From f7cbd810b639eb946ba1b3bddb1faefb9696de42 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Fri, 9 Sep 2022 15:50:34 +0200
-Subject: [PATCH 59/63] ReadMe: fix command-line help
+Subject: [PATCH 59/83] ReadMe: fix command-line help
 
 Make command-line help consistent with manual page.
 Copied from Debian.

@@ -1,7 +1,7 @@
 From 171e9743881edf2dfb163ddff483566fbf913ccd Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.de>
 Date: Fri, 26 Aug 2022 08:55:56 +1000
-Subject: [PATCH 53/63] super1: report truncated device
+Subject: [PATCH 53/83] super1: report truncated device
 
 When the metadata is at the start of the device, it is possible that it
 describes a device large than the one it is actually stored on.  When

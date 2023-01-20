@@ -1,7 +1,7 @@
 From 14ae4c37bce9a53da08d59d6c2d7e0946e9c9f47 Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:06 -0600
-Subject: [PATCH 31/52] Makefile: Don't build static build with everything and
+Subject: [PATCH 31/83] Makefile: Don't build static build with everything and
  everything-test
 
 Running the test suite requires building everything, but it seems to be
@@ -38,5 +38,5 @@ index bf126033..ec1f99ed 100644
  # mdadm.uclibc doesn't work on x86-64
  # mdadm.tcc doesn't work..
 -- 
-2.31.1
+2.38.1
 

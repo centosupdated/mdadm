@@ -1,7 +1,7 @@
 From 14c2161edb77d7294199e8aa7daa9f9d1d0ad5d7 Mon Sep 17 00:00:00 2001
 From: Sudhakar Panneerselvam <sudhakar.panneerselvam@oracle.com>
 Date: Wed, 22 Jun 2022 14:25:14 -0600
-Subject: [PATCH 39/52] tests: fix raid0 tests for 0.90 metadata
+Subject: [PATCH 39/83] tests: fix raid0 tests for 0.90 metadata
 
 Some of the test cases fail because raid0 creation fails with the error,
 "0.90 metadata does not support layouts for RAID0" added by commit,
@@ -95,5 +95,5 @@ index 232fc1ff..08c14af7 100644
    s=${ls#*/} l=${ls%/*}
    mdadm -CR --assume-clean -e 0.90 $md0 --level $l -n 4 -c 64 $dlist
 -- 
-2.31.1
+2.38.1
 

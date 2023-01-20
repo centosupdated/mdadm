@@ -2,7 +2,7 @@ Summary:     The mdadm program controls Linux md devices (software RAID arrays)
 Name:        mdadm
 Version:     4.2
 # extraversion is used to define rhel internal version
-%define extraversion 6
+%define extraversion 7
 Release:     %{extraversion}%{?dist}
 Source:      http://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-%{version}%{?subversion:-%{subversion}}.tar.xz
 Source1:     mdmonitor.init
@@ -76,8 +76,28 @@ Patch056:    0058-mdadm-Add-Documentation-entries-to-systemd-services.patch
 Patch057:    0059-ReadMe-fix-command-line-help.patch
 Patch058:    0060-mdadm-replace-container-level-checking-with-inline.patch
 Patch059:    0061-Mdmonitor-Omit-non-md-devices.patch
-Patch060:    0062-Create-goto-abort_locked-instead-of-return-1-in-erro.patch
-Patch061:    0063-Create-remove-safe_mode_delay-local-variable.patch
+Patch060:    0062-Mdmonitor-Split-alert-into-separate-functions.patch
+Patch061:    0063-Monitor-block-if-monitor-modes-are-combined.patch
+Patch062:    0064-Update-mdadm-Monitor-manual.patch
+Patch063:    0065-Grow-fix-possible-memory-leak.patch
+Patch064:    0066-mdadm-create-ident_init.patch
+Patch065:    0067-mdadm-Add-option-validation-for-update-subarray.patch
+Patch066:    0068-Fix-update-subarray-on-active-volume.patch
+Patch067:    0069-Add-code-specific-update-options-to-enum.patch
+Patch068:    0070-super-ddf-Remove-update_super_ddf.patch
+Patch069:    0071-super0-refactor-the-code-for-enum.patch
+Patch070:    0072-super1-refactor-the-code-for-enum.patch
+Patch071:    0073-super-intel-refactor-the-code-for-enum.patch
+Patch072:    0074-Change-update-to-enum-in-update_super-and-update_sub.patch
+Patch073:    0075-Manage-Incremental-code-refactor-string-to-enum.patch
+Patch074:    0076-Change-char-to-enum-in-context-update-refactor-code.patch
+Patch075:    0077-mdmon-fix-segfault.patch
+Patch076:    0078-util-remove-obsolete-code-from-get_md_name.patch
+Patch077:    0079-mdadm-udev-Don-t-handle-change-event-on-raw-devices.patch
+Patch078:    0080-Manage-do-not-check-array-state-when-drive-is-remove.patch
+Patch079:    0081-incremental-manage-do-not-verify-if-remove-is-safe.patch
+Patch080:    0082-super-intel-make-freesize-not-required-for-chunk-siz.patch
+Patch081:    0083-manage-move-comment-with-function-description.patch
 
 # RHEL customization patches
 Patch200:    mdadm-udev.patch
@@ -171,6 +191,26 @@ file can be used to help with some common tasks.
 %patch059 -p1 -b .0061
 %patch060 -p1 -b .0062
 %patch061 -p1 -b .0063
+%patch062 -p1 -b .0064
+%patch063 -p1 -b .0065
+%patch064 -p1 -b .0066
+%patch065 -p1 -b .0067
+%patch066 -p1 -b .0068
+%patch067 -p1 -b .0069
+%patch068 -p1 -b .0070
+%patch069 -p1 -b .0071
+%patch070 -p1 -b .0072
+%patch071 -p1 -b .0073
+%patch072 -p1 -b .0074
+%patch073 -p1 -b .0075
+%patch074 -p1 -b .0076
+%patch075 -p1 -b .0077
+%patch076 -p1 -b .0078
+%patch077 -p1 -b .0079
+%patch078 -p1 -b .0080
+%patch079 -p1 -b .0081
+%patch080 -p1 -b .0082
+%patch081 -p1 -b .0083
 
 # RHEL customization patches
 %patch200 -p1 -b .udev
@@ -242,6 +282,10 @@ rm -rf %{buildroot}
 /usr/lib/mdadm/mdadm_env.sh
 
 %changelog
+* Fri Jan 6 2023 Xiao Ni <xni@redhat.com> - 4.2-7
+- Update to latest to upstream to fix some bugs
+- Resolves rhbz#2149307, rhbz#2149473, rhbz#2151208, rhbz#2127096
+
 * Thu Sep 8 2022 Xiao Ni <xni@redhat.com> - 4.2-6
 - Keep udev rule close to upstream and update to latest upstream
 - Resolves rhbz#1991596, rhbz#2129088, rhbz#2107150

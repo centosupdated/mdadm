@@ -1,7 +1,7 @@
 From fc6fd4063769f4194c3fb8f77b32b2819e140fb9 Mon Sep 17 00:00:00 2001
 From: Mateusz Kusiak <mateusz.kusiak@intel.com>
 Date: Thu, 18 Aug 2022 11:47:21 +0200
-Subject: [PATCH 55/63] Manage: Block unsafe member failing
+Subject: [PATCH 55/83] Manage: Block unsafe member failing
 
 Kernel may or may not block mdadm from removing member device if it
 will cause arrays failed state. It depends on raid personality

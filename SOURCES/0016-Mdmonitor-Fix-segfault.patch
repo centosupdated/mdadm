@@ -1,7 +1,7 @@
 From e702f392959d1c2ad2089e595b52235ed97b4e18 Mon Sep 17 00:00:00 2001
 From: Kinga Tanska <kinga.tanska@intel.com>
 Date: Mon, 6 Jun 2022 12:32:12 +0200
-Subject: [PATCH 16/52] Mdmonitor: Fix segfault
+Subject: [PATCH 16/83] Mdmonitor: Fix segfault
 
 Mdadm with "--monitor" parameter requires md device
 as an argument to be monitored. If given argument is
@@ -94,5 +94,5 @@ index 245be537..d18c9319 100644
  {
  	static char devnm[32];
 -- 
-2.31.1
+2.38.1
 

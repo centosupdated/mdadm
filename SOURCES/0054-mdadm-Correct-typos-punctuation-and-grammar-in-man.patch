@@ -1,7 +1,7 @@
 From 1a386f804d8392b849b3362da6b0157b0db83091 Mon Sep 17 00:00:00 2001
 From: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Date: Fri, 12 Aug 2022 16:52:12 +0200
-Subject: [PATCH 54/63] mdadm: Correct typos, punctuation and grammar in man
+Subject: [PATCH 54/83] mdadm: Correct typos, punctuation and grammar in man
 
 Signed-off-by: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Reviewed-by: Wol <anthony@youngman.org.uk>

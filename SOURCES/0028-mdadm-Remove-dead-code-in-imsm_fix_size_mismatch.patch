@@ -1,7 +1,7 @@
 From 751757620afb25a4c02746bf8368a7b5f22352ec Mon Sep 17 00:00:00 2001
 From: Lukasz Florczak <lukasz.florczak@linux.intel.com>
 Date: Fri, 22 Jul 2022 08:43:48 +0200
-Subject: [PATCH 28/52] mdadm: Remove dead code in imsm_fix_size_mismatch
+Subject: [PATCH 28/83] mdadm: Remove dead code in imsm_fix_size_mismatch
 
 imsm_create_metadata_update_for_size_change() that returns u_size value
 could return 0 in the past. As its behavior changed, and returned value
@@ -30,5 +30,5 @@ index 76b947f5..4ddfcf94 100644
  		if (st->update_tail) {
  			append_metadata_update(st, update, u_size);
 -- 
-2.31.1
+2.38.1
 

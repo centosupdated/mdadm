@@ -1,7 +1,7 @@
 From 190dc029b141c423e724566cbed5d5afbb10b05a Mon Sep 17 00:00:00 2001
 From: Nigel Croxon <ncroxon@redhat.com>
 Date: Mon, 18 Apr 2022 13:44:23 -0400
-Subject: [PATCH 20/52] Revert "mdadm: fix coredump of mdadm --monitor -r"
+Subject: [PATCH 20/83] Revert "mdadm: fix coredump of mdadm --monitor -r"
 
 This reverts commit 546047688e1c64638f462147c755b58119cabdc8.
 
@@ -81,5 +81,5 @@ index 8f873c48..bec1be9a 100644
  struct option long_options[] = {
      {"manage",    0, 0, ManageOpt},
 -- 
-2.31.1
+2.38.1
 

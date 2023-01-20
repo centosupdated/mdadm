@@ -1,7 +1,7 @@
 From ea7a02a3294aae223e1329aed5da7f4aa3ac05c5 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Old=C5=99ich=20Jedli=C4=8Dka?= <oldium.pro@gmail.com>
 Date: Wed, 31 Aug 2022 19:57:29 +0200
-Subject: [PATCH 57/63] mdadm: added support for Intel Alderlake RST on VMD
+Subject: [PATCH 57/83] mdadm: added support for Intel Alderlake RST on VMD
  platform
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

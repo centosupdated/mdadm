@@ -1,7 +1,7 @@
 From 8b668d4aa3305af5963162b7499b128bd71f8f29 Mon Sep 17 00:00:00 2001
 From: Lukasz Florczak <lukasz.florczak@linux.intel.com>
 Date: Thu, 22 Sep 2022 08:29:50 +0200
-Subject: [PATCH 61/63] Mdmonitor: Omit non-md devices
+Subject: [PATCH 61/83] Mdmonitor: Omit non-md devices
 
 Fix segfault commit [1] introduced check whether given device is
 mddevice, but it happend to terminate Mdmonitor if at least one of given

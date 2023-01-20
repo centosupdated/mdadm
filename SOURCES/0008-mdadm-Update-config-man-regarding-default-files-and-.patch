@@ -1,7 +1,7 @@
 From 24e075c659d0a8718aabefe5af4c97195a188af7 Mon Sep 17 00:00:00 2001
 From: Lukasz Florczak <lukasz.florczak@linux.intel.com>
 Date: Fri, 18 Mar 2022 09:26:06 +0100
-Subject: [PATCH 08/12] mdadm: Update config man regarding default files and
+Subject: [PATCH 08/83] mdadm: Update config man regarding default files and
  multi-keyword behavior
 
 Simplify default and alternative config file and directory location references
@@ -199,5 +199,5 @@ index 83edd008..dd331a6a 100644
  .SH EXAMPLE
  DEVICE /dev/sd[bcdjkl]1
 -- 
-2.31.1
+2.38.1
 

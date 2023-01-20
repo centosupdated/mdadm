@@ -1,7 +1,7 @@
 From ea109700563d93704ebdc540c7770d874369f667 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Fri, 9 Sep 2022 15:50:33 +0200
-Subject: [PATCH 58/63] mdadm: Add Documentation entries to systemd services
+Subject: [PATCH 58/83] mdadm: Add Documentation entries to systemd services
 
 Add documentation section.
 Copied from Debian.

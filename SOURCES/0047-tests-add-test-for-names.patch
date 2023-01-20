@@ -1,7 +1,7 @@
 From b7671c82010ffc04dfaecff2dd19ef8b2283e2b6 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Tue, 19 Jul 2022 14:48:21 +0200
-Subject: [PATCH 47/52] tests: add test for names
+Subject: [PATCH 47/83] tests: add test for names
 
 Current behavior is not documented and tested. This test is a base for
 future improvements. It is enough to test it only with native metadata,
@@ -115,5 +115,5 @@ index 00000000..64b81b92
 +_verify "/dev/md0" "empty" "name"
 +mdadm -S "/dev/md0"
 -- 
-2.31.1
+2.38.1
 

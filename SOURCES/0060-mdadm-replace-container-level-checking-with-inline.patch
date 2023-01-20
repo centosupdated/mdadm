@@ -1,7 +1,7 @@
 From 6f2af6a48c541f207cb727a31fb86de2cd04fc21 Mon Sep 17 00:00:00 2001
 From: Kinga Tanska <kinga.tanska@intel.com>
 Date: Fri, 2 Sep 2022 08:49:23 +0200
-Subject: [PATCH 60/63] mdadm: replace container level checking with inline
+Subject: [PATCH 60/83] mdadm: replace container level checking with inline
 
 To unify all containers checks in code, is_container() function is
 added and propagated.
