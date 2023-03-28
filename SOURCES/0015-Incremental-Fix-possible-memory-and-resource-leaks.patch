@@ -1,7 +1,7 @@
 From de064c93e3819d72720e4fba6575265ba10e1553 Mon Sep 17 00:00:00 2001
 From: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Date: Mon, 13 Jun 2022 12:11:25 +0200
-Subject: [PATCH 15/52] Incremental: Fix possible memory and resource leaks
+Subject: [PATCH 15/83] Incremental: Fix possible memory and resource leaks
 
 map allocated through map_by_uuid() is not freed if mdfd is invalid.
 In addition mdfd is not closed, and mdinfo list is not freed too.
@@ -86,5 +86,5 @@ index a57fc323..4d0cd9d6 100644
  
  static void run_udisks(char *arg1, char *arg2)
 -- 
-2.31.1
+2.38.1
 

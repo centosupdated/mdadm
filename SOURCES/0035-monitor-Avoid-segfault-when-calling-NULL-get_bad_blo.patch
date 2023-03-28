@@ -1,7 +1,7 @@
 From 9ae62977b51dab0f4bb46b1c8ea5ebd1705b2f4d Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:10 -0600
-Subject: [PATCH 35/52] monitor: Avoid segfault when calling NULL
+Subject: [PATCH 35/83] monitor: Avoid segfault when calling NULL
  get_bad_blocks
 
 Not all struct superswitch implement a get_bad_blocks() function,
@@ -32,5 +32,5 @@ index b877e595..820a93d0 100644
  	 * Get a list of bad blocks for an array, then read list of
  	 * acknowledged bad blocks from kernel and compare it against metadata
 -- 
-2.31.1
+2.38.1
 

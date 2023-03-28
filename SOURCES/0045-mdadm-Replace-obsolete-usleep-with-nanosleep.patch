@@ -1,7 +1,7 @@
 From 239b3cc0b5da87e966746533b1873c439db54b16 Mon Sep 17 00:00:00 2001
 From: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Date: Fri, 12 Aug 2022 16:36:02 +0200
-Subject: [PATCH 45/52] mdadm: Replace obsolete usleep with nanosleep
+Subject: [PATCH 45/83] mdadm: Replace obsolete usleep with nanosleep
 
 According to POSIX.1-2001, usleep is considered obsolete.
 Replace it with a wrapper that uses nanosleep, as recommended in man.
@@ -312,5 +312,5 @@ index 38f0420e..ca48d976 100644
 +	} while (!wake_after_interrupt && errno == EINTR);
 +}
 -- 
-2.31.1
+2.38.1
 

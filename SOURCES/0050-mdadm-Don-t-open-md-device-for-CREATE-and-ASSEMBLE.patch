@@ -1,7 +1,7 @@
 From 27ad4900501c615b7c6b266bf23948e5606dba53 Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 27 Jul 2022 15:52:46 -0600
-Subject: [PATCH 50/52] mdadm: Don't open md device for CREATE and ASSEMBLE
+Subject: [PATCH 50/83] mdadm: Don't open md device for CREATE and ASSEMBLE
 
 The mdadm command tries to open the md device for most modes, first
 thing, no matter what. When running to create or assemble an array,
@@ -158,5 +158,5 @@ index adb7cdaa..8208b81e 100644
  extern void udev_block(char *devnm);
  extern void udev_unblock(void);
 -- 
-2.31.1
+2.38.1
 

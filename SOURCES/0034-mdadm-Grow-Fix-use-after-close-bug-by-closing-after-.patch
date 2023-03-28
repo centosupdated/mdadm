@@ -1,7 +1,7 @@
 From 548e9b916f86c06e2cdb50d8f49633f9bec66c7e Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:09 -0600
-Subject: [PATCH 34/52] mdadm/Grow: Fix use after close bug by closing after
+Subject: [PATCH 34/83] mdadm/Grow: Fix use after close bug by closing after
  fork
 
 The test 07reshape-grow fails most of the time. But it succeeds around
@@ -81,5 +81,5 @@ index 8c520d42..97f22c75 100644
  	 * reshape will wait for them.  This would mean that
  	 * the first section that we suspend will stay suspended
 -- 
-2.31.1
+2.38.1
 

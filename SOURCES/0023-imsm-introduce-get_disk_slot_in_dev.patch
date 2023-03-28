@@ -1,7 +1,7 @@
 From 76c152ca9851e9fcdf52e8f6e7e6c09b936bdd14 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Tue, 21 Jun 2022 00:10:41 +0800
-Subject: [PATCH 23/52] imsm: introduce get_disk_slot_in_dev()
+Subject: [PATCH 23/83] imsm: introduce get_disk_slot_in_dev()
 
 The routine was added to remove unnecessary get_imsm_dev() and
 get_imsm_map() calls, used only to determine disk slot.
@@ -118,5 +118,5 @@ index 3788feb9..cd1f1e3d 100644
  		}
  
 -- 
-2.31.1
+2.38.1
 

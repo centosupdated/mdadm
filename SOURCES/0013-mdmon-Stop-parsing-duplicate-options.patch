@@ -1,7 +1,7 @@
 From 1066ab83dbe9a4cc20f7db44a40aa2cbb9d5eed6 Mon Sep 17 00:00:00 2001
 From: Lukasz Florczak <lukasz.florczak@linux.intel.com>
 Date: Fri, 13 May 2022 09:19:42 +0200
-Subject: [PATCH 13/52] mdmon: Stop parsing duplicate options
+Subject: [PATCH 13/83] mdmon: Stop parsing duplicate options
 
 Introduce new function is_duplicate_opt() to check if given option
 was already used and prevent setting it again along with an error
@@ -118,5 +118,5 @@ index 5570574b..c057da63 100644
  		struct mdstat_ent *mdstat, *e;
  		int container_len = strlen(container_name);
 -- 
-2.31.1
+2.38.1
 

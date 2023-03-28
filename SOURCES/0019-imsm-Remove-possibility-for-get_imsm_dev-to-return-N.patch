@@ -1,7 +1,7 @@
 From 756a15f32338fdf0c562678694bc8991ad6afb90 Mon Sep 17 00:00:00 2001
 From: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Date: Mon, 13 Jun 2022 12:00:09 +0200
-Subject: [PATCH 19/52] imsm: Remove possibility for get_imsm_dev to return
+Subject: [PATCH 19/83] imsm: Remove possibility for get_imsm_dev to return
  NULL
 
 Returning NULL from get_imsm_dev or __get_imsm_dev will cause segfault.
@@ -297,5 +297,5 @@ index ba3bd41f..3788feb9 100644
  }
  
 -- 
-2.31.1
+2.38.1
 

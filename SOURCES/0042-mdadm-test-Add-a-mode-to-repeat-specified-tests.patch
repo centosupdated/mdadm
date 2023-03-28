@@ -1,7 +1,7 @@
 From a7bfcc716e235664dfb3b6c5a9590273e611ac72 Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:17 -0600
-Subject: [PATCH 42/52] mdadm/test: Add a mode to repeat specified tests
+Subject: [PATCH 42/83] mdadm/test: Add a mode to repeat specified tests
 
 Many tests fail infrequently or rarely. To help find these, add
 an option to run the tests multiple times by specifying --loop=N.
@@ -84,5 +84,5 @@ index 711a3c7a..da6db5e0 100755
  }
  
 -- 
-2.31.1
+2.38.1
 

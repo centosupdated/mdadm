@@ -1,7 +1,7 @@
 From 6c9d9260633f2c8491985b0782cf0fbd7e51651b Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:11 -0600
-Subject: [PATCH 36/52] mdadm: Fix mdadm -r remove option regression
+Subject: [PATCH 36/83] mdadm: Fix mdadm -r remove option regression
 
 The commit noted below globally adds a parameter to the -r option but missed
 the fact that -r is used for another purpose: --remove.
@@ -74,5 +74,5 @@ index 974415b9..163f4a49 100644
  extern char short_bitmap_auto_options[];
  extern struct option long_options[];
 -- 
-2.31.1
+2.38.1
 

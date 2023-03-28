@@ -1,7 +1,7 @@
 From de045db607b1ac4b70fc2a8878463e029c2ab1dc Mon Sep 17 00:00:00 2001
 From: Sudhakar Panneerselvam <sudhakar.panneerselvam@oracle.com>
 Date: Wed, 22 Jun 2022 14:25:15 -0600
-Subject: [PATCH 40/52] tests/04update-metadata: avoid passing chunk size to
+Subject: [PATCH 40/83] tests/04update-metadata: avoid passing chunk size to
  raid1
 
 '04update-metadata' test fails with error, "specifying chunk size is
@@ -35,5 +35,5 @@ index 08c14af7..2b72a303 100644
    mdadm -S $md0
    mdadm -A $md0 --update=metadata $dlist
 -- 
-2.31.1
+2.38.1
 

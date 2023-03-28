@@ -1,7 +1,7 @@
 From e4a030a0d3a953b8e74c118200e58dc83c2fc608 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Tue, 19 Jul 2022 14:48:22 +0200
-Subject: [PATCH 48/52] mdadm: remove symlink option
+Subject: [PATCH 48/83] mdadm: remove symlink option
 
 The option is not used. Remove it from code.
 
@@ -172,5 +172,5 @@ index add9c0b6..93e72786 100644
  	Waitclean,
  	DetailPlatform,
 -- 
-2.31.1
+2.38.1
 
