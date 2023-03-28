@@ -1,7 +1,7 @@
 From 913f07d1db4a0078acc26d6ccabe1c315cf9273c Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Thu, 20 Jan 2022 13:18:32 +0100
-Subject: [PATCH 10/12] Create, Build: use default_layout()
+Subject: [PATCH 10/83] Create, Build: use default_layout()
 
 This code is duplicated for Build mode so make default_layout() extern
 and use it. Simplify the function structure.
@@ -149,5 +149,5 @@ index 26e7e5cd..cd72e711 100644
  extern int parse_layout_10(char *layout);
  extern int parse_layout_faulty(char *layout);
 -- 
-2.31.1
+2.38.1
 

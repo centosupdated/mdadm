@@ -1,7 +1,7 @@
 From f5ff2988761625b43eb15555993f2797af29f166 Mon Sep 17 00:00:00 2001
 From: Kinga Tanska <kinga.tanska@intel.com>
 Date: Mon, 6 Jun 2022 12:32:13 +0200
-Subject: [PATCH 17/52] Mdmonitor: Improve logging method
+Subject: [PATCH 17/83] Mdmonitor: Improve logging method
 
 Change logging, and as a result, mdmonitor in verbose
 mode will report its configuration.
@@ -57,5 +57,5 @@ index 4e5802b5..6ca1ebe5 100644
  	info.mailaddr = mailaddr;
  	info.mailfrom = mailfrom;
 -- 
-2.31.1
+2.38.1
 

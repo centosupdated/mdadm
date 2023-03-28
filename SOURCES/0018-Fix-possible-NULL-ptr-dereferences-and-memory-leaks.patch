@@ -1,7 +1,7 @@
 From 626bc45396c4959f2c4685c2faa7c4f553f4efdf Mon Sep 17 00:00:00 2001
 From: Mateusz Grzonka <mateusz.grzonka@intel.com>
 Date: Mon, 13 Jun 2022 11:59:34 +0200
-Subject: [PATCH 18/52] Fix possible NULL ptr dereferences and memory leaks
+Subject: [PATCH 18/83] Fix possible NULL ptr dereferences and memory leaks
 
 In Assemble there was a NULL check for sra variable,
 which effectively didn't stop the execution in every case.
@@ -69,5 +69,5 @@ index 8cda23a7..abbc8b09 100644
  		}
  		vc->phys_refnum[i_prim] = ddf->phys->entries[dl->pdnum].refnum;
 -- 
-2.31.1
+2.38.1
 

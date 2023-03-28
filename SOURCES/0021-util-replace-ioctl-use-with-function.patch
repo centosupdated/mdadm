@@ -1,7 +1,7 @@
 From 953cc7e5a485a91ddec7312c7a5d7779749fad5f Mon Sep 17 00:00:00 2001
 From: Kinga Tanska <kinga.tanska@intel.com>
 Date: Tue, 21 Jun 2022 00:10:39 +0800
-Subject: [PATCH 21/52] util: replace ioctl use with function
+Subject: [PATCH 21/83] util: replace ioctl use with function
 
 Replace using of ioctl calling to get md array info with
 special function prepared to it.
@@ -27,5 +27,5 @@ index cc94f96e..38f0420e 100644
  
  	return !ret;
 -- 
-2.31.1
+2.38.1
 

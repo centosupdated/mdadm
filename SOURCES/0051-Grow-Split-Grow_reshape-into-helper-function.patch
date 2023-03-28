@@ -1,7 +1,7 @@
 From 7211116c295ba1f9e1fcbdc2dd2d3762855062e1 Mon Sep 17 00:00:00 2001
 From: Mateusz Kusiak <mateusz.kusiak@intel.com>
 Date: Thu, 28 Jul 2022 20:20:53 +0800
-Subject: [PATCH 51/52] Grow: Split Grow_reshape into helper function
+Subject: [PATCH 51/83] Grow: Split Grow_reshape into helper function
 
 Grow_reshape should be split into helper functions given its size.
 - Add helper function for preparing reshape on external metadata.
@@ -227,5 +227,5 @@ index ca48d976..26ffdcea 100644
  {
  	/* like 'open', but if 'dev' matches %d:%d, create a temp
 -- 
-2.31.1
+2.38.1
 

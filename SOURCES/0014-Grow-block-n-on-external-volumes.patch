@@ -1,7 +1,7 @@
 From 20e114e334ed6ed3280c37a9a08fb95578393d1a Mon Sep 17 00:00:00 2001
 From: Mateusz Kusiak <mateusz.kusiak@intel.com>
 Date: Thu, 19 May 2022 09:16:08 +0200
-Subject: [PATCH 14/52] Grow: block -n on external volumes.
+Subject: [PATCH 14/83] Grow: block -n on external volumes.
 
 Performing --raid-devices on external metadata volume should be blocked
 as it causes unwanted behaviour.
@@ -37,5 +37,5 @@ index 8a242b0f..f6efbc48 100644
  			return 1;
  		}
 -- 
-2.31.1
+2.38.1
 
