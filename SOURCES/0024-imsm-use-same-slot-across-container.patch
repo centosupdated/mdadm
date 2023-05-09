@@ -1,7 +1,7 @@
 From 6d4d9ab295de165e57b5c30e044028dbffb8f297 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Tue, 21 Jun 2022 00:10:42 +0800
-Subject: [PATCH 24/52] imsm: use same slot across container
+Subject: [PATCH 24/83] imsm: use same slot across container
 
 Autolayout relies on drives order on super->disks list, but
 it is not quaranted by readdir() in sysfs_read(). As a result
@@ -248,5 +248,5 @@ index cd1f1e3d..deef7c87 100644
  			 */
  			max_size = 0;
 -- 
-2.31.1
+2.38.1
 

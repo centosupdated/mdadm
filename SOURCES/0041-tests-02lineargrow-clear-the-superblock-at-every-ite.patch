@@ -1,7 +1,7 @@
 From a2c832465fc75202e244327b2081231dfa974617 Mon Sep 17 00:00:00 2001
 From: Sudhakar Panneerselvam <sudhakar.panneerselvam@oracle.com>
 Date: Wed, 22 Jun 2022 14:25:16 -0600
-Subject: [PATCH 41/52] tests/02lineargrow: clear the superblock at every
+Subject: [PATCH 41/83] tests/02lineargrow: clear the superblock at every
  iteration
 
 This fixes 02lineargrow test as prior metadata causes --add operation
@@ -27,5 +27,5 @@ index e05c219d..595bf9f2 100644
 +  mdadm --zero /dev/loop3
  done
 -- 
-2.31.1
+2.38.1
 

@@ -1,7 +1,7 @@
 From ae5dfc56b7a96805d5a0b50eaf93b9fec8604298 Mon Sep 17 00:00:00 2001
 From: Mariusz Tkaczyk <mariusz.tkaczyk@linux.intel.com>
 Date: Tue, 19 Jul 2022 14:48:23 +0200
-Subject: [PATCH 49/52] mdadm: move data_offset to struct shape
+Subject: [PATCH 49/83] mdadm: move data_offset to struct shape
 
 Data offset is a shape property so move it there to remove additional
 parameter from some functions.
@@ -228,5 +228,5 @@ index 93e72786..adb7cdaa 100644
  extern int Detail(char *dev, struct context *c);
  extern int Detail_Platform(struct superswitch *ss, int scan, int verbose, int export, char *controller_path);
 -- 
-2.31.1
+2.38.1
 

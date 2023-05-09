@@ -1,7 +1,7 @@
 From 63902857b98c37c8ac4b837bb01d006b327a4532 Mon Sep 17 00:00:00 2001
 From: Heming Zhao <heming.zhao@suse.com>
 Date: Tue, 21 Jun 2022 00:10:40 +0800
-Subject: [PATCH 22/52] mdadm/super1: restore commit 45a87c2f31335 to fix
+Subject: [PATCH 22/83] mdadm/super1: restore commit 45a87c2f31335 to fix
  clustered slot issue
 
 Commit 9d67f6496c71 ("mdadm:check the nodes when operate clustered
@@ -106,5 +106,5 @@ index e3e2f954..3a0c69fd 100644
  				 * Since the nodes num is not increased, no
  				 * need to check the space enough or not,
 -- 
-2.31.1
+2.38.1
 
