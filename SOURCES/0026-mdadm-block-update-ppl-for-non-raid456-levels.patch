@@ -1,7 +1,7 @@
 From 70f1ff4291b0388adca1f4c91918ce1175e8b360 Mon Sep 17 00:00:00 2001
 From: Lukasz Florczak <lukasz.florczak@linux.intel.com>
 Date: Wed, 15 Jun 2022 14:28:39 +0200
-Subject: [PATCH 26/52] mdadm: block update=ppl for non raid456 levels
+Subject: [PATCH 26/83] mdadm: block update=ppl for non raid456 levels
 
 Option ppl should be used only for raid levels 4, 5 and 6. Cancel update
 for other levels.
@@ -173,5 +173,5 @@ index 3a0c69fd..71af860c 100644
  					__le64_to_cpu(sb->reshape_position);
  				reshape_chunk = __le32_to_cpu(sb->new_chunk);
 -- 
-2.31.1
+2.38.1
 

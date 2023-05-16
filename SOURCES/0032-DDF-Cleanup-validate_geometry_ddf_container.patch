@@ -1,7 +1,7 @@
 From 679bd9508a30b2a0a1baecc9a21dd6c7d8d8d7dc Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:07 -0600
-Subject: [PATCH 32/52] DDF: Cleanup validate_geometry_ddf_container()
+Subject: [PATCH 32/83] DDF: Cleanup validate_geometry_ddf_container()
 
 Move the function up so that the function declaration is not necessary
 and remove the unused arguments to the function.
@@ -137,5 +137,5 @@ index abbc8b09..9d867f69 100644
  				     int level, int layout, int raiddisks,
  				     int *chunk, unsigned long long size,
 -- 
-2.31.1
+2.38.1
 

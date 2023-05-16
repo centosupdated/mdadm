@@ -1,7 +1,7 @@
 From 2b93288a5650bb811932836f67f30d63c5ddcfbd Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Wed, 22 Jun 2022 14:25:08 -0600
-Subject: [PATCH 33/52] DDF: Fix NULL pointer dereference in
+Subject: [PATCH 33/83] DDF: Fix NULL pointer dereference in
  validate_geometry_ddf()
 
 A relatively recent patch added a call to validate_geometry() in
@@ -45,5 +45,5 @@ index 9d867f69..949e7d15 100644
  		mdu_array_info_t array = {
  			.level = level,
 -- 
-2.31.1
+2.38.1
 

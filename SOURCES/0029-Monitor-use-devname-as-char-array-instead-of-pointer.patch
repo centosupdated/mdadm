@@ -1,7 +1,7 @@
 From c8d1c398505b62d9129a4e711f17e4469f4327ff Mon Sep 17 00:00:00 2001
 From: Kinga Tanska <kinga.tanska@intel.com>
 Date: Thu, 14 Jul 2022 09:02:10 +0200
-Subject: [PATCH 29/52] Monitor: use devname as char array instead of pointer
+Subject: [PATCH 29/83] Monitor: use devname as char array instead of pointer
 
 Device name wasn't filled properly due to incorrect use of strcpy.
 Strcpy was used twice. Firstly to fill devname with "/dev/md/"
@@ -36,5 +36,5 @@ index 6ca1ebe5..a5b11ae2 100644
  			if (!is_mddev(mdlist->devname))
  				return 1;
 -- 
-2.31.1
+2.38.1
 
